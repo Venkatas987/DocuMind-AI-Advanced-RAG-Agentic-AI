@@ -51,9 +51,11 @@ class DocumentRecord(BaseModel):
     chunk_count: int = Field(ge=0)
     table_count: int = 0
     chart_count: int = 0
+    chart_not_described_count: int = 0
     ocr_page_count: int = 0
     status: Literal["processing", "ready", "failed"] = "ready"
     error: str | None = None
+    warnings: list[str] = Field(default_factory=list)
     created_at: datetime
     pages: list[PageSummary] = Field(default_factory=list)
 
@@ -119,3 +121,8 @@ class HealthResponse(BaseModel):
     reranker_backend: str
     document_count: int
     collection_points: int
+    chart_vision_errors: int = 0
+    query_total: int = 0
+    error_rate: float = 0.0
+    p50_query_ms: float = 0.0
+    p95_query_ms: float = 0.0

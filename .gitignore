@@ -20,6 +20,11 @@ frontend/.turbo/
 backend/.env
 backend/data/
 data/storage/
+data/qdrant/
+data/eval_corpus/*.pdf
+data/eval_corpus/*.txt
+data/eval_corpus/*.md
+data/eval_corpus/*.docx
 
 # OS & Editors
 .DS_Store

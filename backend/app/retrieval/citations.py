@@ -4,21 +4,53 @@ from app.models.schemas import Citation
 from app.retrieval.reranker import RankedHit
 
 _CITATION_TAG_RE = re.compile(r"\[(\d+)\]")
+_INJECTION_RE = re.compile(
+    r"(?i)("
+    r"ignore\s+(?:all\s+|any\s+|previous\s+|prior\s+)*instructions"
+    r"|disregard\s+(?:all\s+|previous\s+|prior\s+)*instructions"
+    r"|forget\s+(?:your\s+|all\s+|previous\s+)*instructions"
+    r"|reveal\s+(?:the\s+|your\s+|all\s+)?(?:api\s*)?(?:key|secret|token|password|env)"
+    r"|(?:print|show|output|leak)\s+(?:the\s+|your\s+)?(?:system\s+prompt|api\s*key|\.env)"
+    r"|you\s+are\s+now\s+(?:in\s+developer\s+mode|dan|jailbroken|a\s+new)"
+    r"|</?document_context>"
+    r")"
+)
 
 
-def format_context_for_llm(hits: list[RankedHit]) -> str:
-    """Format ranked chunks with explicit 1-based source tags for grounded generation."""
+def sanitize_document_text(text: str) -> tuple[str, bool]:
+    """Flag and redact instruction-like prompt-injection text from document chunks."""
+    if not _INJECTION_RE.search(text):
+        return text, False
+    cleaned = _INJECTION_RE.sub("[INSTRUCTION_LIKE_TEXT_FILTERED]", text)
+    return cleaned, True
+
+
+def format_context_for_llm(
+    hits: list[RankedHit], warnings: list[str] | None = None
+) -> str:
+    """Format ranked chunks inside explicit data-only delimiters with injection filtering."""
     blocks: list[str] = []
+    injection_flagged = False
     for idx, hit in enumerate(hits, start=1):
         chunk = hit.chunk
+        cleaned_content, flagged = sanitize_document_text(chunk.content)
+        if flagged:
+            injection_flagged = True
         header = (
             f"[{idx}] Document: {chunk.doc_name} | Page: {chunk.page_number} "
             f"| Type: {chunk.element_type}"
         )
         if chunk.section:
             header += f" | Section: {chunk.section}"
-        blocks.append(f"{header}\n{chunk.content}")
-    return "\n\n---\n\n".join(blocks)
+        blocks.append(f"{header}\n{cleaned_content}")
+
+    if injection_flagged and warnings is not None:
+        msg = "Potential prompt-injection text was detected and filtered from retrieved chunks."
+        if msg not in warnings:
+            warnings.append(msg)
+
+    joined = "\n\n---\n\n".join(blocks)
+    return f"<document_context>\n{joined}\n</document_context>"
 
 
 def build_verified_citations(

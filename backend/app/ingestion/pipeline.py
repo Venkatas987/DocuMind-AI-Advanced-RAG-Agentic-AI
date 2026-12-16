@@ -99,6 +99,11 @@ def ingest_document_file(
             page.has_ocr = True
             ocr_pages.add(page.page_number)
 
+    not_described = sum(1 for c in chunks if c.metadata.get("chart_not_described"))
+    doc_warnings: list[str] = []
+    if not_described > 0:
+        doc_warnings.append(f"{not_described} chart(s) could not be described by vision model.")
+
     record = DocumentRecord(
         doc_id=assigned_id,
         filename=Path(filename).name,
@@ -108,8 +113,10 @@ def ingest_document_file(
         chunk_count=len(chunks),
         table_count=sum(1 for c in chunks if c.element_type == "table"),
         chart_count=sum(1 for c in chunks if c.element_type == "chart"),
+        chart_not_described_count=not_described,
         ocr_page_count=len(ocr_pages),
         status="ready",
+        warnings=doc_warnings,
         created_at=datetime.now(UTC),
         pages=pages,
     )

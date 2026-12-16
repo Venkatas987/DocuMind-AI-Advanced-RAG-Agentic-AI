@@ -1,7 +1,9 @@
+import math
 from dataclasses import dataclass
 from typing import Any
 
 from app.retrieval.reranker import RankedHit
+from app.retrieval.sparse import tokenize
 
 # Published per-1M token pricing (USD) for transparent cost tracking
 _MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
@@ -22,6 +24,26 @@ class RetrievalSampleMetrics:
     mrr: float
     context_recall: float
     context_precision: float
+    ndcg_at_5: float = 0.0
+
+
+def compute_ndcg_at_k(relevant_positions: list[int], total_expected: int, k: int = 5) -> float:
+    """Compute binary nDCG@K from 1-based relevant rank positions."""
+    if not relevant_positions or total_expected <= 0:
+        return 0.0
+    dcg = sum(1.0 / math.log2(rank + 1) for rank in relevant_positions if rank <= k)
+    ideal_hits = min(k, total_expected, len(relevant_positions))
+    idcg = sum(1.0 / math.log2(rank + 1) for rank in range(1, ideal_hits + 1))
+    return (dcg / idcg) if idcg > 0 else 0.0
+
+
+def compute_lexical_overlap(query: str, text: str) -> float:
+    """Compute fraction of query tokens present in text (0.0 to 1.0)."""
+    q_tokens = set(tokenize(query))
+    if not q_tokens:
+        return 0.0
+    t_tokens = set(tokenize(text))
+    return len(q_tokens & t_tokens) / len(q_tokens)
 
 
 def _hit_matches_expected(
@@ -86,11 +108,13 @@ def evaluate_retrieval_sample(
                 ap_sum += running_rel / rank
         precision = ap_sum / len(relevant_positions)
 
+    ndcg = compute_ndcg_at_k(relevant_positions, len(expected_sources), k=k)
     return RetrievalSampleMetrics(
         hit_at_5=hit_at_k,
         mrr=mrr,
         context_recall=recall,
         context_precision=precision,
+        ndcg_at_5=ndcg,
     )
 
 

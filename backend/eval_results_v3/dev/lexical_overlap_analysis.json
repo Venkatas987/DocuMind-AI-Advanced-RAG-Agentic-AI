@@ -1,0 +1,93 @@
+{
+  "dataset_version": "v3.0-real34",
+  "git_commit": "27d762f",
+  "split": "dev",
+  "answerable_count": 51,
+  "threshold": 0.25,
+  "pipelines": {
+    "baseline_dense_top5": {
+      "low_overlap": {
+        "count": 5,
+        "hit_at_5": 0.4,
+        "mrr": 0.25,
+        "note": "inconclusive (n < 10)"
+      },
+      "high_overlap": {
+        "count": 46,
+        "hit_at_5": 0.7174,
+        "mrr": 0.5304,
+        "note": "sufficient_n"
+      }
+    },
+    "bm25_only_top5": {
+      "low_overlap": {
+        "count": 5,
+        "hit_at_5": 0.6,
+        "mrr": 0.2,
+        "note": "inconclusive (n < 10)"
+      },
+      "high_overlap": {
+        "count": 46,
+        "hit_at_5": 0.7174,
+        "mrr": 0.5036,
+        "note": "sufficient_n"
+      }
+    },
+    "hybrid_rrf_top5": {
+      "low_overlap": {
+        "count": 5,
+        "hit_at_5": 0.4,
+        "mrr": 0.25,
+        "note": "inconclusive (n < 10)"
+      },
+      "high_overlap": {
+        "count": 46,
+        "hit_at_5": 0.8261,
+        "mrr": 0.6156,
+        "note": "sufficient_n"
+      }
+    },
+    "hybrid_rrf_fetch15_no_rerank": {
+      "low_overlap": {
+        "count": 5,
+        "hit_at_5": 0.4,
+        "mrr": 0.25,
+        "note": "inconclusive (n < 10)"
+      },
+      "high_overlap": {
+        "count": 46,
+        "hit_at_5": 0.8261,
+        "mrr": 0.6156,
+        "note": "sufficient_n"
+      }
+    },
+    "hybrid_rrf_fetch15_heuristic": {
+      "low_overlap": {
+        "count": 5,
+        "hit_at_5": 0.4,
+        "mrr": 0.25,
+        "note": "inconclusive (n < 10)"
+      },
+      "high_overlap": {
+        "count": 46,
+        "hit_at_5": 0.8478,
+        "mrr": 0.6264,
+        "note": "sufficient_n"
+      }
+    },
+    "hybrid_rrf_fetch15_flashrank": {
+      "low_overlap": {
+        "count": 5,
+        "hit_at_5": 0.6,
+        "mrr": 0.4,
+        "note": "inconclusive (n < 10)"
+      },
+      "high_overlap": {
+        "count": 46,
+        "hit_at_5": 0.8478,
+        "mrr": 0.7627,
+        "note": "sufficient_n"
+      }
+    }
+  }
+}

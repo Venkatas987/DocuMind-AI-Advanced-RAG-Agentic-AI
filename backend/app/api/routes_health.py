@@ -1,9 +1,13 @@
+import logging
+
 from fastapi import APIRouter, Depends
 
 from app.config import Settings, get_settings
 from app.models.schemas import HealthResponse
+from app.observability import get_runtime_metrics
 from app.storage.manifest import DocumentStore
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["health"])
 
 
@@ -26,9 +30,11 @@ def health_check(
 
         vs = get_vector_store(settings)
         qdrant_connected, collection_points = vs.health_status()
-    except Exception:
+    except Exception as exc:
+        logger.warning("Qdrant health check failed (%s): %s", type(exc).__name__, exc)
         qdrant_connected = False
 
+    rt = get_runtime_metrics()
     return HealthResponse(
         status="ok" if qdrant_connected else "degraded",
         qdrant_mode=settings.qdrant_mode,
@@ -38,4 +44,9 @@ def health_check(
         reranker_backend=settings.reranker_backend,
         document_count=len(docs),
         collection_points=collection_points,
+        chart_vision_errors=int(rt["chart_vision_errors"]),
+        query_total=int(rt["query_total"]),
+        error_rate=float(rt["error_rate"]),
+        p50_query_ms=float(rt["p50_query_ms"]),
+        p95_query_ms=float(rt["p95_query_ms"]),
     )

@@ -1,3 +1,4 @@
+import logging
 import uuid
 from dataclasses import dataclass
 from typing import Any
@@ -7,6 +8,8 @@ from qdrant_client import QdrantClient, models
 from app.config import Settings
 from app.models.schemas import DocumentChunk
 from app.retrieval.sparse import encode_sparse_vector
+
+logger = logging.getLogger(__name__)
 
 _CLIENT_CACHE: dict[tuple[str, str], QdrantClient] = {}
 
@@ -24,8 +27,8 @@ def clear_vector_store_cache() -> None:
     for client in _CLIENT_CACHE.values():
         try:
             client.close()
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Ignoring Qdrant client close error (%s): %s", type(exc).__name__, exc)
     _CLIENT_CACHE.clear()
 
 
@@ -81,7 +84,8 @@ class QdrantHybridStore:
                 return True, 0
             count_result = self.client.count(collection_name=self.collection_name, exact=True)
             return True, int(count_result.count)
-        except Exception:
+        except Exception as exc:
+            logger.warning("Qdrant health_status failed (%s): %s", type(exc).__name__, exc)
             return False, 0
 
     def upsert_chunks(

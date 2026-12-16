@@ -44,7 +44,12 @@ def _run_rapidocr_on_image(image_path: Path) -> str:
             return ""
         lines = [item[1].strip() for item in result if len(item) >= 2 and item[1].strip()]
         return "\n".join(lines)
-    except Exception:
+    except Exception as exc:
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "RapidOCR failed file=%s error_type=%s: %s", image_path.name, type(exc).__name__, exc
+        )
         return ""
 
 
@@ -194,7 +199,16 @@ def parse_multimodal_document(
             if hasattr(item, "caption_text"):
                 try:
                     caption = (item.caption_text(doc=doc) or "").strip()
-                except Exception:
+                except Exception as exc:
+                    import logging
+
+                    logging.getLogger(__name__).debug(
+                        "Caption extraction failed file=%s page=%d error_type=%s: %s",
+                        source_path.name,
+                        page_no,
+                        type(exc).__name__,
+                        exc,
+                    )
                     caption = ""
 
             fig_path = store.figures_dir(doc_id) / f"p{page_no}_fig{figure_counter}.png"
@@ -204,13 +218,23 @@ def parse_multimodal_document(
                 if pil_img is not None:
                     pil_img.save(fig_path, format="PNG")
                     saved_fig = True
-            except Exception:
+            except Exception as exc:
+                import logging
+
+                logging.getLogger(__name__).warning(
+                    "Figure image save failed file=%s page=%d error_type=%s: %s",
+                    source_path.name,
+                    page_no,
+                    type(exc).__name__,
+                    exc,
+                )
                 saved_fig = False
 
             chart_parts: list[str] = []
             if caption:
                 chart_parts.append(f"Caption: {caption}")
 
+            chart_not_described = False
             if saved_fig:
                 if settings.vision_chart_enrichment and llm_service.is_configured:
                     try:
@@ -219,8 +243,23 @@ def parse_multimodal_document(
                         )
                         if vision_desc:
                             chart_parts.append(vision_desc)
-                    except Exception:
-                        pass
+                        else:
+                            chart_not_described = True
+                    except Exception as exc:
+                        import logging
+
+                        from app.observability import record_chart_vision_error
+
+                        chart_not_described = True
+                        record_chart_vision_error()
+                        logging.getLogger(__name__).warning(
+                            "Chart vision failed file=%s page=%d error_type=%s: %s",
+                            source_path.name,
+                            page_no,
+                            type(exc).__name__,
+                            exc,
+                        )
+                        chart_parts.append("[chart not described: vision model error]")
 
                 if settings.ocr_enabled:
                     fig_ocr = _run_rapidocr_on_image(fig_path)
@@ -230,6 +269,11 @@ def parse_multimodal_document(
             summary = "\n".join(part for part in chart_parts if part).strip()
             if summary:
                 page_text_lengths[page_no] = page_text_lengths.get(page_no, 0) + len(summary)
+                fig_meta: dict[str, Any] = {}
+                if saved_fig:
+                    fig_meta["figure_path"] = str(fig_path)
+                if chart_not_described:
+                    fig_meta["chart_not_described"] = True
                 elements.append(
                     ExtractedElement(
                         page_number=page_no,
@@ -238,7 +282,7 @@ def parse_multimodal_document(
                         section=current_section,
                         chart_summary=summary,
                         bbox=bbox,
-                        metadata={"figure_path": str(fig_path)} if saved_fig else {},
+                        metadata=fig_meta,
                     )
                 )
 
