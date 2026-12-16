@@ -18,12 +18,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install system libraries for Docling and OpenCV
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0
       - name: Install backend dependencies
         run: uv pip install --system -e ".[dev]"
       - name: Lint with ruff
-        run: ruff check app tests
+        run: ruff check app tests eval scripts
       - name: Run pytest suite
-        run: pytest -v
+        env:
+          HF_HUB_DISABLE_XET: "1"
+          RERANKER_BACKEND: "heuristic"
+        run: python -m pytest -v
 
   frontend-build:
     runs-on: ubuntu-latest
