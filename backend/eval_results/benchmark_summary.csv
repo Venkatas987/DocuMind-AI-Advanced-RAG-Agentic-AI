@@ -1,0 +1,4 @@
+pipeline_name,sample_count,hit_at_5,mrr,context_recall,context_precision,p50_latency_ms,p95_latency_ms,mean_latency_ms,avg_tokens_per_question,cost_per_question_usd,estimated_cost_usd,ragas_evaluated,ragas_faithfulness,ragas_answer_relevancy,ragas_context_precision,ragas_context_recall,ragas_note
+baseline_single_stage,60,0.9,0.7028,0.8417,0.7019,3.37,4.47,3.45,157.7,0.0,0.0,True,1.0,,0.85,1.0,Evaluated via RAGAS (gemini-3.5-flash-lite) on 10 samples.
+hybrid_dense_bm25_rrf,60,0.9,0.7028,0.8417,0.7019,3.39,5.01,3.34,0.0,0.0,0.0,False,,,,,Retrieval ablation (no LLM generation).
+hybrid_rrf_plus_heuristic,60,0.95,0.8228,0.9083,0.8136,5.28,7.18,5.01,157.7,0.0,0.0,True,1.0,,0.9167,1.0,Evaluated via RAGAS (gemini-3.5-flash-lite) on 10 samples.
