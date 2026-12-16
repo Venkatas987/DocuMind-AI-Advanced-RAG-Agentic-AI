@@ -23,11 +23,12 @@ export function CitationViewer({
   activePage,
   onChangePage,
 }: CitationViewerProps) {
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
   const docId = activeCitation?.doc_id ?? activeDocument?.doc_id;
   const docName = activeCitation?.doc_name ?? activeDocument?.filename;
   const totalPages = activeDocument?.page_count ?? 1;
   const currentPage = activePage || activeCitation?.page_number || 1;
-  const imageUrl = docId ? `/api/documents/${docId}/pages/${currentPage}/image` : null;
+  const imageUrl = docId ? `${API_BASE}/api/documents/${docId}/pages/${currentPage}/image` : null;
 
   const showBbox =
     activeCitation &&
@@ -127,7 +128,7 @@ export function CitationViewer({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={p.image_url}
+                    src={`${API_BASE}${p.image_url}`}
                     alt={`Thumb p.${p.page_number}`}
                     className="h-16 w-12 object-cover bg-white"
                   />

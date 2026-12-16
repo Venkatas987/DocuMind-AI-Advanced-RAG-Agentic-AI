@@ -1,0 +1,31 @@
+{
+  "sample_count": 10,
+  "pipeline": "hybrid_rrf_plus_heuristic",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "retrieval_metrics": {
+    "hit_at_5": 1.0,
+    "mrr": 0.95,
+    "context_recall": 1.0,
+    "context_precision": 0.95,
+    "p50_retrieval_ms": 31.03,
+    "p95_retrieval_ms": 106.48
+  },
+  "end_to_end_latency": {
+    "p50_e2e_ms": 2534.86,
+    "p95_e2e_ms": 6424.09,
+    "mean_e2e_ms": 5517.97
+  },
+  "answer_quality_ragas": {
+    "evaluated": true,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.4891,
+    "context_precision": 0.9167,
+    "context_recall": 1.0,
+    "note": "Evaluated via RAGAS (gemini-3.5-flash-lite) on 10 samples."
+  },
+  "tokens": {
+    "avg_tokens_per_question": 742.3,
+    "estimated_cost_usd": 0.0
+  }
+}

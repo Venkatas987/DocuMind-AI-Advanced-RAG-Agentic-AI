@@ -1,0 +1,11 @@
+sample_id,category,question,hit_at_5,mrr,retrieval_latency_ms,e2e_latency_ms,tokens_used
+eval_001,text,What was Acme Cloud Systems' total revenue in Q3 2026?,1.0,1.0,24593.99,26784.06,808
+eval_002,text,What was the Q3 2025 baseline revenue used for YoY comparison?,1.0,0.5,31.38,2577.61,1305
+eval_003,text,What Non-GAAP operating margin did Acme achieve in Q3 2026?,1.0,1.0,28.91,2204.27,518
+eval_004,text,What was Acme's Net Dollar Retention (NDR) in Q3 2026?,1.0,1.0,27.29,6424.09,708
+eval_005,text,"How many enterprise customers spent over $100,000 ARR in Q3 2026?",1.0,1.0,106.48,2793.21,841
+eval_006,text,What was Q3 2026 free cash flow and FCF margin?,1.0,1.0,37.82,2492.12,545
+eval_007,text,What was total full-time employee headcount at the end of Q3 2026?,1.0,1.0,27.34,1988.83,846
+eval_008,text,How much did Qdrant-backed hybrid retrieval connectors reduce customer RAG onboarding time?,1.0,1.0,69.66,1780.58,369
+eval_009,text,Which healthcare customer signed a 3-year $18.5 million expansion in Q3 2026?,1.0,1.0,29.87,1999.32,742
+eval_010,text,What platform availability did Acme maintain in Q3 2026 across its cloud regions?,1.0,1.0,30.69,6135.65,741

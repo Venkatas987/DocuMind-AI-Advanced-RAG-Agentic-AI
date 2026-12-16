@@ -79,6 +79,13 @@ def test_pdf_docx_txt_uploads_and_failure_cases(tmp_settings, tmp_path, monkeypa
             )
             assert r_big.status_code == 400
 
+            # 6b. Failure: malformed PDF returns clean 400 and leaves no orphaned docs
+            r_corrupt = client.post(
+                "/api/documents/upload",
+                files={"file": ("corrupt.pdf", b"%PDF-corrupt-bytes", "application/pdf")},
+            )
+            assert r_corrupt.status_code == 400
+
             # 7. Unrelated question -> must return "I don't know"
             r_idk = client.post(
                 "/api/query",

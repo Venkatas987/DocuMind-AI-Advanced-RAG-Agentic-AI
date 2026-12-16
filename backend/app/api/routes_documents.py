@@ -1,3 +1,5 @@
+import logging
+import re
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
@@ -12,8 +14,19 @@ from app.models.schemas import DocumentChunk, DocumentRecord
 from app.retrieval.vector_store import get_vector_store
 from app.storage.manifest import DocumentStore
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 _upload_limiter = SlidingWindowRateLimiter(max_requests=20, window_seconds=60)
+_VALID_DOC_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{3,64}$")
+
+
+def _validate_doc_id(doc_id: str) -> str:
+    if not _VALID_DOC_ID_RE.match(doc_id):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid document ID format.",
+        )
+    return doc_id
 
 
 def get_store(settings: Settings = Depends(get_settings)) -> DocumentStore:
@@ -50,9 +63,10 @@ async def upload_document(
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
     except Exception as exc:
+        logger.exception("Document ingestion failed for %s", filename)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Document ingestion failed: {exc}",
+            detail="Document ingestion failed due to an internal processing error.",
         ) from exc
 
 
@@ -88,14 +102,16 @@ def seed_demo_documents(
             seeded.append(record)
         return seeded
     except Exception as exc:
+        logger.exception("Demo seed failed")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Demo seed failed: {exc}",
+            detail="Demo seed failed due to an internal processing error.",
         ) from exc
 
 
 @router.get("/{doc_id}", response_model=DocumentRecord)
 def get_document(doc_id: str, store: DocumentStore = Depends(get_store)) -> DocumentRecord:
+    _validate_doc_id(doc_id)
     record = store.get_document(doc_id)
     if record is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
@@ -106,6 +122,7 @@ def get_document(doc_id: str, store: DocumentStore = Depends(get_store)) -> Docu
 def get_document_chunks(
     doc_id: str, store: DocumentStore = Depends(get_store)
 ) -> list[DocumentChunk]:
+    _validate_doc_id(doc_id)
     if store.get_document(doc_id) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
     return store.get_chunks(doc_id)
@@ -117,6 +134,9 @@ def get_page_image(
     page_number: int,
     store: DocumentStore = Depends(get_store),
 ) -> FileResponse:
+    _validate_doc_id(doc_id)
+    if page_number < 1:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid page number.")
     img_path = store.page_image_path(doc_id, page_number)
     if not img_path.exists():
         raise HTTPException(
@@ -132,6 +152,7 @@ def delete_document(
     settings: Settings = Depends(get_settings),
     store: DocumentStore = Depends(get_store),
 ) -> None:
+    _validate_doc_id(doc_id)
     if store.get_document(doc_id) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
     vector_store = get_vector_store(settings)

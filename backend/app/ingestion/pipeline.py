@@ -42,17 +42,27 @@ def ingest_document_file(
     source_path = store.source_path(assigned_id, filename)
     source_path.write_bytes(source_bytes)
 
-    pages = render_document_pages(source_path, assigned_id, store)
-    page_count = max(len(pages), 1)
+    try:
+        pages = render_document_pages(source_path, assigned_id, store)
+        page_count = max(len(pages), 1)
 
-    elements = parse_multimodal_document(
-        source_path=source_path,
-        doc_id=assigned_id,
-        page_count=page_count,
-        settings=settings,
-        store=store,
-        llm_service=llm_service,
-    )
+        elements = parse_multimodal_document(
+            source_path=source_path,
+            doc_id=assigned_id,
+            page_count=page_count,
+            settings=settings,
+            store=store,
+            llm_service=llm_service,
+        )
+    except ValueError:
+        store.delete_document(assigned_id)
+        raise
+    except Exception as exc:
+        store.delete_document(assigned_id)
+        raise ValueError(
+            "Could not parse document. The file may be corrupted, encrypted, or malformed."
+        ) from exc
+
     if not elements:
         store.delete_document(assigned_id)
         raise ValueError("No readable text, tables, charts, or OCR content could be extracted.")

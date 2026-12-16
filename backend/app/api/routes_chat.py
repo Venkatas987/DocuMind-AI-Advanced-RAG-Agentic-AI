@@ -1,3 +1,4 @@
+import logging
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -11,6 +12,7 @@ from app.models.schemas import QueryRequest, QueryResponse
 from app.retrieval.vector_store import get_vector_store
 from app.storage.manifest import DocumentStore
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api", tags=["agent"])
 _query_limiter = SlidingWindowRateLimiter(max_requests=40, window_seconds=60)
 _CHECKPOINTER = MemorySaver()
@@ -52,9 +54,10 @@ def query_documents(
             config={"configurable": {"thread_id": thread_id}},
         )
     except Exception as exc:
+        logger.exception("Agent execution failed for thread %s", thread_id)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Agent execution failed: {exc}",
+            detail="Query processing failed. Please try again.",
         ) from exc
 
     return QueryResponse(

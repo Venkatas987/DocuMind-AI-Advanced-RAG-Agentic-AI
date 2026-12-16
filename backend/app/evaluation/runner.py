@@ -283,7 +283,7 @@ def _maybe_run_ragas(
         from ragas.embeddings import LangchainEmbeddingsWrapper  # type: ignore
         from ragas.llms import LangchainLLMWrapper  # type: ignore
         from ragas.metrics import (  # type: ignore
-            answer_relevancy,
+            AnswerRelevancy,
             context_precision,
             context_recall,
             faithfulness,
@@ -292,11 +292,12 @@ def _maybe_run_ragas(
 
         judge_llm = LangchainLLMWrapper(llm_service.get_chat_model(temperature=0.0, max_output_tokens=1024))
         judge_emb = LangchainEmbeddingsWrapper(_LocalEmbeddingsAdapter(llm_service))
+        relevancy_metric = AnswerRelevancy(strictness=1)
 
         ds = Dataset.from_list(records)
         result = evaluate(
             ds,
-            metrics=[faithfulness, answer_relevancy, context_precision, context_recall],
+            metrics=[faithfulness, relevancy_metric, context_precision, context_recall],
             llm=judge_llm,
             embeddings=judge_emb,
             run_config=RunConfig(max_workers=1, timeout=60, max_retries=3),
