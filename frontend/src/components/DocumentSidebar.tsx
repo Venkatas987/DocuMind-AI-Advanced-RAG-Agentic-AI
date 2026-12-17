@@ -230,6 +230,10 @@ export function DocumentSidebar({
               {health.qdrant_connected ? `${health.collection_points} pts` : "offline"}
             </span>
           </div>
+          <div className="mt-1 flex items-center justify-between text-[10px] text-slate-500">
+            <span>p50: {health.p50_query_ms ?? 0}ms · err: {((health.error_rate ?? 0) * 100).toFixed(1)}%</span>
+            <span>vision err: {health.chart_vision_errors ?? 0}</span>
+          </div>
           <div className="mt-1 flex items-center justify-between">
             <span>Gemini API</span>
             <span className={health.gemini_configured ? "text-emerald-400" : "text-amber-400"}>

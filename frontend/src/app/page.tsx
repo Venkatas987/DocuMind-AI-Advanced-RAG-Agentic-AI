@@ -9,7 +9,7 @@ import {
   deleteDocument,
   fetchDocuments,
   fetchHealth,
-  runAgentQuery,
+  runAgentQueryStream,
   seedDemoDocuments,
   uploadDocument,
 } from "@/lib/api";
@@ -106,20 +106,39 @@ export default function HomePage() {
   }) => {
     setErrorBanner(null);
     setIsQuerying(true);
+    const turnId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const placeholder: ConversationTurn = {
+      id: turnId,
+      query: params.query,
+      mode: params.mode,
+      response: {
+        answer: "",
+        mode_requested: params.mode,
+        mode_executed: params.mode === "auto" ? "qa" : params.mode,
+        citations: [],
+        agent_trace: [],
+        retrieval_stats: {},
+        warnings: [],
+      },
+    };
+    setTurns((prev) => [...prev, placeholder]);
     try {
-      const response = await runAgentQuery({
-        query: params.query,
-        mode: params.mode,
-        doc_ids: selectedDocIds.length > 0 ? selectedDocIds : null,
-        extraction_schema: params.extractionSchema ?? null,
-      });
-      const turn: ConversationTurn = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        query: params.query,
-        mode: params.mode,
-        response,
-      };
-      setTurns((prev) => [...prev, turn]);
+      const response = await runAgentQueryStream(
+        {
+          query: params.query,
+          mode: params.mode,
+          doc_ids: selectedDocIds.length > 0 ? selectedDocIds : null,
+          extraction_schema: params.extractionSchema ?? null,
+        },
+        (partial) => {
+          setTurns((prev) =>
+            prev.map((t) =>
+              t.id === turnId ? { ...t, response: { ...t.response, answer: partial } } : t
+            )
+          );
+        }
+      );
+      setTurns((prev) => prev.map((t) => (t.id === turnId ? { ...t, response } : t)));
       if (response.citations.length > 0) {
         const first = response.citations[0];
         setActiveCitation(first);
@@ -127,7 +146,9 @@ export default function HomePage() {
         setActiveDocument(matchingDoc);
         setActivePage(first.page_number);
       }
+      void refreshState();
     } catch (err) {
+      setTurns((prev) => prev.filter((t) => t.id !== turnId));
       setErrorBanner(err instanceof Error ? err.message : "Query execution failed.");
     } finally {
       setIsQuerying(false);

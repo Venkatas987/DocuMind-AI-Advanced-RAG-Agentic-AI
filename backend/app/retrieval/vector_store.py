@@ -1,6 +1,7 @@
 import logging
 import uuid
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from qdrant_client import QdrantClient, models
@@ -111,11 +112,13 @@ class QdrantHybridStore:
                 vectors["dense"] = [0.0] * dim
 
             point_id = str(uuid.uuid5(uuid.NAMESPACE_URL, chunk.chunk_id))
+            payload = chunk.model_dump(mode="json")
+            payload["file_type"] = Path(chunk.doc_name).suffix.lstrip(".").lower()
             points.append(
                 models.PointStruct(
                     id=point_id,
                     vector=vectors,
-                    payload=chunk.model_dump(mode="json"),
+                    payload=payload,
                 )
             )
 
@@ -128,13 +131,22 @@ class QdrantHybridStore:
         query_dense_vector: list[float] | None = None,
         doc_ids: list[str] | None = None,
         element_types: list[str] | None = None,
+        page_min: int | None = None,
+        page_max: int | None = None,
+        file_types: list[str] | None = None,
         top_k: int = 12,
         prefetch_limit: int = 24,
     ) -> list[SearchHit]:
         if not self.client.collection_exists(self.collection_name):
             return []
 
-        q_filter = self._build_filter(doc_ids=doc_ids, element_types=element_types)
+        q_filter = self._build_filter(
+            doc_ids=doc_ids,
+            element_types=element_types,
+            page_min=page_min,
+            page_max=page_max,
+            file_types=file_types,
+        )
         sparse_query = encode_sparse_vector(query)
         fetch_n = max(top_k, prefetch_limit)
 
@@ -173,6 +185,9 @@ class QdrantHybridStore:
             query=query,
             doc_ids=doc_ids,
             element_types=element_types,
+            page_min=page_min,
+            page_max=page_max,
+            file_types=file_types,
             top_k=top_k,
         )
 
@@ -181,11 +196,20 @@ class QdrantHybridStore:
         query_dense_vector: list[float],
         doc_ids: list[str] | None = None,
         element_types: list[str] | None = None,
+        page_min: int | None = None,
+        page_max: int | None = None,
+        file_types: list[str] | None = None,
         top_k: int = 10,
     ) -> list[SearchHit]:
         if not self.client.collection_exists(self.collection_name):
             return []
-        q_filter = self._build_filter(doc_ids=doc_ids, element_types=element_types)
+        q_filter = self._build_filter(
+            doc_ids=doc_ids,
+            element_types=element_types,
+            page_min=page_min,
+            page_max=page_max,
+            file_types=file_types,
+        )
         response = self.client.query_points(
             collection_name=self.collection_name,
             query=query_dense_vector,
@@ -209,11 +233,20 @@ class QdrantHybridStore:
         query: str,
         doc_ids: list[str] | None = None,
         element_types: list[str] | None = None,
+        page_min: int | None = None,
+        page_max: int | None = None,
+        file_types: list[str] | None = None,
         top_k: int = 10,
     ) -> list[SearchHit]:
         if not self.client.collection_exists(self.collection_name):
             return []
-        q_filter = self._build_filter(doc_ids=doc_ids, element_types=element_types)
+        q_filter = self._build_filter(
+            doc_ids=doc_ids,
+            element_types=element_types,
+            page_min=page_min,
+            page_max=page_max,
+            file_types=file_types,
+        )
         sparse_query = encode_sparse_vector(query)
         response = self.client.query_points(
             collection_name=self.collection_name,
@@ -264,6 +297,9 @@ class QdrantHybridStore:
     def _build_filter(
         doc_ids: list[str] | None = None,
         element_types: list[str] | None = None,
+        page_min: int | None = None,
+        page_max: int | None = None,
+        file_types: list[str] | None = None,
     ) -> models.Filter | None:
         conditions: list[models.Condition] = []
         if doc_ids:
@@ -278,6 +314,22 @@ class QdrantHybridStore:
                 models.FieldCondition(
                     key="element_type",
                     match=models.MatchAny(any=element_types),
+                )
+            )
+        if file_types:
+            normalized = [ft.lstrip(".").lower() for ft in file_types if ft]
+            if normalized:
+                conditions.append(
+                    models.FieldCondition(
+                        key="file_type",
+                        match=models.MatchAny(any=normalized),
+                    )
+                )
+        if page_min is not None or page_max is not None:
+            conditions.append(
+                models.FieldCondition(
+                    key="page_number",
+                    range=models.Range(gte=page_min, lte=page_max),
                 )
             )
         if not conditions:

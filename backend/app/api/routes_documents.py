@@ -1,8 +1,10 @@
 import logging
 import re
+import uuid
 from pathlib import Path
+from typing import Any
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Request, UploadFile, status
 from fastapi.responses import FileResponse
 
 from app.api.rate_limit import SlidingWindowRateLimiter
@@ -18,6 +20,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/documents", tags=["documents"])
 _upload_limiter = SlidingWindowRateLimiter(max_requests=20, window_seconds=60)
 _VALID_DOC_ID_RE = re.compile(r"^[a-zA-Z0-9_-]{3,64}$")
+_INGEST_JOBS: dict[str, dict[str, Any]] = {}
 
 
 def _validate_doc_id(doc_id: str) -> str:
@@ -68,6 +71,80 @@ async def upload_document(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Document ingestion failed due to an internal processing error.",
         ) from exc
+
+
+def _run_background_ingest(
+    job_id: str,
+    raw_bytes: bytes,
+    filename: str,
+    settings: Settings,
+    store: DocumentStore,
+) -> None:
+    _INGEST_JOBS[job_id]["status"] = "processing"
+    _INGEST_JOBS[job_id]["progress_pct"] = 30
+    try:
+        vector_store = get_vector_store(settings)
+        llm_service = LLMService(settings)
+        record = ingest_document_file(
+            source_bytes=raw_bytes,
+            filename=filename,
+            settings=settings,
+            store=store,
+            vector_store=vector_store,
+            llm_service=llm_service,
+        )
+        _INGEST_JOBS[job_id].update(
+            {
+                "status": "ready",
+                "progress_pct": 100,
+                "doc_id": record.doc_id,
+                "record": record.model_dump(mode="json"),
+            }
+        )
+    except Exception as exc:
+        logger.exception("Background ingestion failed for job %s (%s)", job_id, filename)
+        _INGEST_JOBS[job_id].update(
+            {
+                "status": "failed",
+                "progress_pct": 100,
+                "error": str(exc),
+            }
+        )
+
+
+@router.post("/upload-async", status_code=status.HTTP_202_ACCEPTED)
+async def upload_document_async(
+    request: Request,
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    settings: Settings = Depends(get_settings),
+    store: DocumentStore = Depends(get_store),
+) -> dict[str, Any]:
+    """Queue document ingestion in the background and return a job status ID."""
+    _upload_limiter.check(request)
+    raw_bytes = await file.read()
+    filename = file.filename or "uploaded_document.pdf"
+    job_id = f"job_{uuid.uuid4().hex[:12]}"
+    _INGEST_JOBS[job_id] = {
+        "job_id": job_id,
+        "filename": filename,
+        "status": "queued",
+        "progress_pct": 5,
+        "doc_id": None,
+        "error": None,
+        "record": None,
+    }
+    background_tasks.add_task(_run_background_ingest, job_id, raw_bytes, filename, settings, store)
+    return {"job_id": job_id, "status": "queued", "progress_pct": 5}
+
+
+@router.get("/jobs/{job_id}")
+def get_ingestion_job_status(job_id: str) -> dict[str, Any]:
+    """Poll background ingestion progress for a queued upload job."""
+    job = _INGEST_JOBS.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ingestion job not found.")
+    return job
 
 
 @router.post("/demo-seed", response_model=list[DocumentRecord], status_code=status.HTTP_201_CREATED)

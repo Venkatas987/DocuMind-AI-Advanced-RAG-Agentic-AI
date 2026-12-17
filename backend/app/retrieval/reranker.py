@@ -1,11 +1,12 @@
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 from app.models.schemas import DocumentChunk
 from app.retrieval.sparse import tokenize
 from app.retrieval.vector_store import SearchHit
 
 RerankerBackend = Literal["auto", "flashrank", "heuristic", "none"]
+_FLASHRANK_CACHE: dict[str, Any] = {}
 
 
 @dataclass
@@ -38,16 +39,19 @@ class CrossEncoderReranker:
             return self._resolved_backend
         if self.backend in {"auto", "flashrank"}:
             try:
-                from concurrent.futures import ThreadPoolExecutor
+                model_key = "ms-marco-MiniLM-L-12-v2"
+                if model_key not in _FLASHRANK_CACHE:
+                    from concurrent.futures import ThreadPoolExecutor
 
-                from flashrank import Ranker  # type: ignore
+                    from flashrank import Ranker  # type: ignore
 
-                pool = ThreadPoolExecutor(max_workers=1)
-                try:
-                    fut = pool.submit(Ranker, model_name="ms-marco-MiniLM-L-12-v2")
-                    self._flashrank_ranker = fut.result(timeout=10)
-                finally:
-                    pool.shutdown(wait=False, cancel_futures=True)
+                    pool = ThreadPoolExecutor(max_workers=1)
+                    try:
+                        fut = pool.submit(Ranker, model_name=model_key)
+                        _FLASHRANK_CACHE[model_key] = fut.result(timeout=10)
+                    finally:
+                        pool.shutdown(wait=False, cancel_futures=True)
+                self._flashrank_ranker = _FLASHRANK_CACHE[model_key]
                 self._resolved_backend = "flashrank"
                 return self._resolved_backend
             except Exception:

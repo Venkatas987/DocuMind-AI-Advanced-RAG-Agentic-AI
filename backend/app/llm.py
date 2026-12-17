@@ -14,6 +14,7 @@ from app.config import Settings
 T = TypeVar("T")
 
 _EMBEDDER_CACHE: dict[str, Any] = {}
+_QUERY_EMBED_CACHE: dict[tuple[str, str], list[float]] = {}
 _JSON_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE | re.MULTILINE)
 
 
@@ -105,8 +106,17 @@ class LLMService:
         embedder = _EMBEDDER_CACHE[model_name]
         if embedder is None:
             return []
+        if len(texts) == 1:
+            cache_key = (model_name, texts[0])
+            if cache_key in _QUERY_EMBED_CACHE:
+                return [_QUERY_EMBED_CACHE[cache_key]]
         vectors = embedder.encode(texts, normalize_embeddings=True, show_progress_bar=False)
-        return [vec.tolist() for vec in vectors]
+        result = [vec.tolist() for vec in vectors]
+        if len(texts) == 1 and result:
+            if len(_QUERY_EMBED_CACHE) > 512:
+                _QUERY_EMBED_CACHE.clear()
+            _QUERY_EMBED_CACHE[(model_name, texts[0])] = result[0]
+        return result
 
     def chat_completion(
         self,

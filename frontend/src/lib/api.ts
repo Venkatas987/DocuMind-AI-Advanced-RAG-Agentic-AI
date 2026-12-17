@@ -78,3 +78,55 @@ export async function runAgentQuery(payload: {
   if (!resp.ok) throw new Error(await parseError(resp));
   return resp.json();
 }
+
+export async function runAgentQueryStream(
+  payload: {
+    query: string;
+    mode: WorkflowMode;
+    doc_ids?: string[] | null;
+    top_k?: number;
+    extraction_schema?: Record<string, unknown> | null;
+    thread_id?: string | null;
+  },
+  onToken: (partialAnswer: string) => void
+): Promise<QueryResponse> {
+  const resp = await fetch(`${API_BASE}/api/query/stream`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!resp.ok || !resp.body) throw new Error(await parseError(resp));
+
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let accumulated = "";
+  let finalResponse: QueryResponse | null = null;
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const frames = buffer.split("\n\n");
+    buffer = frames.pop() ?? "";
+    for (const frame of frames) {
+      const lines = frame.split("\n");
+      const eventLine = lines.find((l) => l.startsWith("event: "));
+      const dataLine = lines.find((l) => l.startsWith("data: "));
+      if (!eventLine || !dataLine) continue;
+      const evt = eventLine.slice(7).trim();
+      const rawData = dataLine.slice(6);
+      if (evt === "token") {
+        const parsed = JSON.parse(rawData) as { text?: string };
+        accumulated += parsed.text ?? "";
+        onToken(accumulated);
+      } else if (evt === "done") {
+        finalResponse = JSON.parse(rawData) as QueryResponse;
+      }
+    }
+  }
+  if (!finalResponse) {
+    throw new Error("Stream ended without a final response.");
+  }
+  return finalResponse;
+}

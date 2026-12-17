@@ -86,6 +86,11 @@ export interface HealthResponse {
   reranker_backend: string;
   document_count: number;
   collection_points: number;
+  chart_vision_errors?: number;
+  query_total?: number;
+  error_rate?: number;
+  p50_query_ms?: number;
+  p95_query_ms?: number;
 }
 
 export interface DocumentChunk {

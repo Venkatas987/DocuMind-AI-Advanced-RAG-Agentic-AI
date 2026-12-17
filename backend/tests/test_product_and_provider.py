@@ -1,0 +1,169 @@
+"""Tests for Task 9/10: caching, background ingestion, SSE streaming, metadata filters, and swappable LLM provider."""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+
+from app.agents.graph import build_documind_graph
+from app.config import Settings
+from app.llm import LLMService
+from app.main import app
+from app.models.schemas import DocumentChunk
+from app.retrieval.vector_store import clear_vector_store_cache, get_vector_store
+from app.storage.manifest import DocumentStore
+
+
+class _FakeSecondProviderLLM(LLMService):
+    """Proves model provider can be swapped cleanly through LLMService."""
+
+    def __init__(self, settings: Settings) -> None:
+        super().__init__(settings)
+        self.model_name = "fake-local-llama-3.1"
+
+    @property
+    def is_configured(self) -> bool:
+        return True
+
+    def chat_completion(self, messages, temperature: float = 0.1, max_tokens: int = 1400) -> str:
+        return "Second provider response grounded in [1]."
+
+    def chat_json(self, messages, temperature: float = 0.0, max_tokens: int = 1800) -> dict:
+        return {"route": "qa", "reason": "fake second provider"}
+
+
+def test_fake_second_provider_swappable(tmp_path: Path) -> None:
+    clear_vector_store_cache()
+    settings = Settings(
+        qdrant_mode="local",
+        qdrant_path=str(tmp_path / "qdrant"),
+        storage_dir=str(tmp_path / "storage"),
+        local_embeddings_enabled=False,
+        reranker_backend="heuristic",
+    )
+    store = DocumentStore(tmp_path / "storage")
+    vs = get_vector_store(settings)
+    vs.upsert_chunks(
+        [
+            DocumentChunk(
+                chunk_id="doc1_p2_c0",
+                doc_id="doc1",
+                doc_name="spec.txt",
+                page_number=2,
+                chunk_index=0,
+                element_type="text",
+                section="Limits",
+                content="Rate limit is 40 requests per minute for query endpoints.",
+                token_estimate=10,
+            )
+        ]
+    )
+
+    graph = build_documind_graph(settings, store, vs, _FakeSecondProviderLLM(settings))
+    out = graph.invoke(
+        {"query": "What is the rate limit for query endpoints?", "mode_requested": "qa", "trace": [], "warnings": []},
+        config={"configurable": {"thread_id": "t_swap"}},
+    )
+    assert "Second provider response" in out["answer"]
+    assert len(out["citations"]) == 1
+    assert out["citations"][0].page_number == 2
+    clear_vector_store_cache()
+
+
+def test_metadata_filters_page_range_and_file_type(tmp_path: Path) -> None:
+    clear_vector_store_cache()
+    settings = Settings(
+        qdrant_mode="local",
+        qdrant_path=str(tmp_path / "qdrant"),
+        storage_dir=str(tmp_path / "storage"),
+        local_embeddings_enabled=False,
+    )
+    vs = get_vector_store(settings)
+    vs.upsert_chunks(
+        [
+            DocumentChunk(
+                chunk_id="d1_p1",
+                doc_id="d1",
+                doc_name="alpha.pdf",
+                page_number=1,
+                chunk_index=0,
+                element_type="text",
+                content="Qdrant hybrid search supports vector filtering.",
+            ),
+            DocumentChunk(
+                chunk_id="d2_p5",
+                doc_id="d2",
+                doc_name="beta.txt",
+                page_number=5,
+                chunk_index=0,
+                element_type="text",
+                content="Qdrant hybrid search supports page range filtering.",
+            ),
+        ]
+    )
+
+    hits_txt = vs.hybrid_search("Qdrant filtering", file_types=["txt"], top_k=5)
+    assert len(hits_txt) == 1
+    assert hits_txt[0].chunk.doc_name == "beta.txt"
+
+    hits_p1 = vs.hybrid_search("Qdrant filtering", page_min=1, page_max=2, top_k=5)
+    assert len(hits_p1) == 1
+    assert hits_p1[0].chunk.page_number == 1
+    clear_vector_store_cache()
+
+
+def test_async_upload_stream_and_answer_cache(tmp_path: Path, monkeypatch) -> None:
+    clear_vector_store_cache()
+    monkeypatch.setenv("QDRANT_MODE", "local")
+    monkeypatch.setenv("QDRANT_PATH", str(tmp_path / "qdrant"))
+    monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "storage"))
+    monkeypatch.setenv("LOCAL_EMBEDDINGS_ENABLED", "false")
+    monkeypatch.setenv("RERANKER_BACKEND", "heuristic")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    client = TestClient(app)
+
+    resp = client.post(
+        "/api/documents/upload-async",
+        files={"file": ("notes.txt", b"DocuMind AI supports SSE streaming and Qdrant filtering.", "text/plain")},
+    )
+    assert resp.status_code == 202
+    job_id = resp.json()["job_id"]
+
+    job_status = None
+    for _ in range(30):
+        poll = client.get(f"/api/documents/jobs/{job_id}")
+        assert poll.status_code == 200
+        job_status = poll.json()
+        if job_status["status"] in {"ready", "failed"}:
+            break
+        time.sleep(0.1)
+    assert job_status is not None
+    assert job_status["status"] == "ready"
+
+    # Stream endpoint
+    stream_resp = client.post(
+        "/api/query/stream",
+        json={"query": "What does DocuMind AI support?", "mode": "qa"},
+    )
+    assert stream_resp.status_code == 200
+    assert "event: trace" in stream_resp.text
+    assert "event: token" in stream_resp.text
+    assert "event: done" in stream_resp.text
+
+    # Second identical query hits answer cache
+    cached_resp = client.post(
+        "/api/query",
+        json={"query": "What does DocuMind AI support?", "mode": "qa"},
+    )
+    assert cached_resp.status_code == 200
+    data = json.loads(cached_resp.text)
+    assert data["retrieval_stats"].get("cache_hit") is True
+    get_settings.cache_clear()
+    clear_vector_store_cache()
