@@ -22,6 +22,8 @@ async def lifespan(app: FastAPI):
         _ = settings.resolved_qdrant_path
     if settings.auto_seed_sample_docs:
         try:
+            import shutil
+
             from app.ingestion.pipeline import ingest_document_file
             from app.ingestion.sample_docs import generate_sample_corpus
             from app.llm import LLMService
@@ -32,17 +34,28 @@ async def lifespan(app: FastAPI):
             if not store.list_documents():
                 vs = get_vector_store(settings)
                 llm = LLMService(settings)
-                sample_dir = Path(settings.resolved_storage_dir) / "_demo_corpus"
-                for pdf_path in generate_sample_corpus(sample_dir):
-                    ingest_document_file(
-                        source_bytes=pdf_path.read_bytes(),
-                        filename=pdf_path.name,
-                        settings=settings,
-                        store=store,
-                        vector_store=vs,
-                        llm_service=llm,
-                    )
-                logger.info("Auto-seeded sample corpus for public demo startup.")
+                pre_dir = Path(settings.preindexed_storage_dir) if settings.preindexed_storage_dir else None
+                if pre_dir and pre_dir.exists():
+                    for doc_dir in pre_dir.iterdir():
+                        if doc_dir.is_dir() and (doc_dir / "manifest.json").exists():
+                            shutil.copytree(doc_dir, Path(settings.resolved_storage_dir) / doc_dir.name, dirs_exist_ok=True)
+                    for rec in store.list_documents():
+                        chunks = store.get_chunks(rec.doc_id)
+                        vecs = llm.embed_texts([f"{c.section}\n{c.content}".strip() for c in chunks]) if chunks and llm.embeddings_ready else None
+                        vs.upsert_chunks(chunks, dense_vectors=vecs)
+                    logger.info("Loaded pre-indexed demo corpus without running Docling.")
+                else:
+                    sample_dir = Path(settings.resolved_storage_dir) / "_demo_corpus"
+                    for pdf_path in generate_sample_corpus(sample_dir):
+                        ingest_document_file(
+                            source_bytes=pdf_path.read_bytes(),
+                            filename=pdf_path.name,
+                            settings=settings,
+                            store=store,
+                            vector_store=vs,
+                            llm_service=llm,
+                        )
+                    logger.info("Auto-seeded sample corpus for public demo startup.")
         except Exception as exc:
             logger.warning("Auto-seed on startup failed (%s): %s", type(exc).__name__, exc)
     try:

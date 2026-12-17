@@ -208,7 +208,8 @@ export function DocumentSidebar({
                     <button
                       type="button"
                       onClick={() => void onDeleteDoc(doc.doc_id)}
-                      className="rounded p-1 text-slate-500 opacity-0 transition hover:bg-rose-500/10 hover:text-rose-400 group-hover:opacity-100"
+                      className="rounded p-1 text-slate-500 opacity-100 transition hover:bg-rose-500/10 hover:text-rose-400 sm:opacity-0 sm:group-hover:opacity-100"
+                      aria-label="Delete document"
                       title="Delete document"
                     >
                       <Trash2 className="h-3.5 w-3.5" />

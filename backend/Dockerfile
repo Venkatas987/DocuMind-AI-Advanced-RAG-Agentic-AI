@@ -4,16 +4,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
-# System dependencies for Docling, OpenCV, PDF rendering, and Tesseract OCR
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# System dependencies for Docling, OpenCV, and healthchecks (pypdfium2 & rapidocr are pure wheels)
+RUN apt-get update -o Acquire::Retries=3 && apt-get install -y --no-install-recommends \
     build-essential \
     curl \
     libgl1 \
     libglib2.0-0 \
     libgomp1 \
-    poppler-utils \
-    tesseract-ocr \
-    tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

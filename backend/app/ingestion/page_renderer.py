@@ -81,15 +81,35 @@ def _render_image_pages(
     return pages
 
 
+def _extract_docx_preview_text(source_path: Path) -> str:
+    """Extract readable paragraph text from a .docx ZIP archive for page previews."""
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    with zipfile.ZipFile(source_path) as zf:
+        xml_bytes = zf.read("word/document.xml")
+    root = ET.fromstring(xml_bytes)
+    paragraphs: list[str] = []
+    for para in root.iter():
+        if para.tag.endswith("}p"):
+            runs = [node.text for node in para.iter() if node.tag.endswith("}t") and node.text]
+            if runs:
+                paragraphs.append("".join(runs))
+    return "\n".join(paragraphs)
+
+
 def _render_text_preview_pages(
     source_path: Path,
     doc_id: str,
     store: DocumentStore,
     chars_per_page: int = 2400,
 ) -> list[PageSummary]:
-    """Generate clean rasterized page previews for non-PDF text/markup files."""
+    """Generate clean rasterized page previews for non-PDF text/markup/DOCX files."""
     try:
-        raw_text = source_path.read_text(encoding="utf-8", errors="replace")
+        if source_path.suffix.lower() == ".docx":
+            raw_text = _extract_docx_preview_text(source_path) or f"Document: {source_path.name}"
+        else:
+            raw_text = source_path.read_text(encoding="utf-8", errors="replace")
     except Exception:
         raw_text = f"Document: {source_path.name}"
 

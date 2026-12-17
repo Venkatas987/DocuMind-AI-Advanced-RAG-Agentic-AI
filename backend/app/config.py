@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     # Public demo guardrails (used on Hugging Face Spaces)
     public_demo_mode: bool = False
     auto_seed_sample_docs: bool = False
+    preindexed_storage_dir: str = ""
     allow_public_uploads: bool = True
     gemini_daily_cap: int = 300
 

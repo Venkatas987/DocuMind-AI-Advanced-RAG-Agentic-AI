@@ -144,6 +144,8 @@ export function AgentWorkspace({
             {schemaError && <span className="text-xs text-rose-400">{schemaError}</span>}
           </div>
           <textarea
+            id="extraction-schema"
+            name="extraction_schema"
             value={schemaText}
             onChange={(e) => setSchemaText(e.target.value)}
             rows={4}
@@ -356,6 +358,8 @@ export function AgentWorkspace({
       >
         <div className="mx-auto flex max-w-3xl items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/90 px-3 py-2 focus-within:border-indigo-500">
           <input
+            id="query-input"
+            name="query"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}

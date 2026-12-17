@@ -223,3 +223,35 @@ def test_daily_gemini_cap_returns_polite_message(tmp_path: Path, monkeypatch) ->
     reset_daily_cap_for_tests()
     get_settings.cache_clear()
     clear_vector_store_cache()
+
+
+def test_preindexed_storage_seeds_without_docling(tmp_path: Path, monkeypatch) -> None:
+    import app.ingestion.pipeline as pipeline_mod
+    from app.config import get_settings
+
+    preindexed = Path(__file__).resolve().parents[2] / "deploy" / "huggingface" / "preindexed_data" / "storage"
+    if not preindexed.exists():
+        return
+
+    clear_vector_store_cache()
+    monkeypatch.setenv("QDRANT_MODE", "local")
+    monkeypatch.setenv("QDRANT_PATH", str(tmp_path / "qdrant"))
+    monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "storage"))
+    monkeypatch.setenv("LOCAL_EMBEDDINGS_ENABLED", "false")
+    monkeypatch.setenv("RERANKER_BACKEND", "heuristic")
+    monkeypatch.setenv("AUTO_SEED_SAMPLE_DOCS", "true")
+    monkeypatch.setenv("PREINDEXED_STORAGE_DIR", str(preindexed))
+    get_settings.cache_clear()
+
+    def _fail_if_called(*args, **kwargs):
+        raise AssertionError("Docling / ingest_document must not be called when preindexed storage is present")
+
+    monkeypatch.setattr(pipeline_mod, "ingest_document_file", _fail_if_called)
+
+    with TestClient(app) as client:
+        health = client.get("/api/health").json()
+        assert health["document_count"] == 4
+        assert health["collection_points"] > 0
+
+    get_settings.cache_clear()
+    clear_vector_store_cache()
