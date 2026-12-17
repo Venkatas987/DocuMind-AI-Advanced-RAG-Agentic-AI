@@ -1,7 +1,12 @@
 # DocuMind AI — Multimodal RAG & Agentic AI Platform
 
-> **Demo Video:** *Pending recording — see shot-by-shot script in [docs/PORTFOLIO_AND_INTERVIEW.md](docs/PORTFOLIO_AND_INTERVIEW.md)*  
-> **Run it yourself:** `docker compose up --build` locally, or follow [deploy/oracle/README.md](deploy/oracle/README.md) to self-host on Oracle Cloud Always Free (`A1.Flex`, Arm64) with automatic HTTPS *(live link will be added once verified)*
+> **Demo Video:** [Watch the 2-minute local demo (`docs/demo/documind-ai-demo.mp4`)](docs/demo/documind-ai-demo.mp4) *(1920x1080 MP4, 2:00)*  
+> **GitHub Repository:** [Venkatas987/DocuMind-AI-Advanced-RAG-Agentic-AI](https://github.com/Venkatas987/DocuMind-AI-Advanced-RAG-Agentic-AI)  
+> **Run it yourself (Local):** `cp .env.example .env` (add `GEMINI_API_KEY`), then `docker compose up --build` and open `http://localhost:3000`.
+
+## Demo Video
+
+- **Local Demo Recording (2:00, 1920x1080 MP4):** [docs/demo/documind-ai-demo.mp4](docs/demo/documind-ai-demo.mp4) — covers the 3-pane UI, document library & preview, Q&A with clickable page citations, multimodal chart/scanned page understanding, Summarize / Extract JSON / Compare workflows, and held-out `test` retrieval results (`34` real public documents, `6,588` chunks).
 
 DocuMind AI is an open-source, zero-cost-stack **Multimodal RAG & Agentic AI Workbench** built with **FastAPI, LangGraph, Qdrant, Docling, RapidOCR, Sentence-Transformers, FlashRank, Gemini API, and Next.js**.
 
