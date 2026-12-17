@@ -1,0 +1,8 @@
+{
+  "split": "test",
+  "git_commit": "e95d222",
+  "answerable_n": 51,
+  "false_refusals": 1,
+  "quiet_p50_ms": 1960.81,
+  "quiet_p95_ms": 3370.93
+}
