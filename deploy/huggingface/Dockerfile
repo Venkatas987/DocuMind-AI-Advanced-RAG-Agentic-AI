@@ -17,6 +17,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     QDRANT_PATH=/app/data/qdrant \
     STORAGE_DIR=/app/data/storage \
     HF_HUB_DISABLE_XET=1 \
+    PUBLIC_DEMO_MODE=true \
+    AUTO_SEED_SAMPLE_DOCS=true \
+    ALLOW_PUBLIC_UPLOADS=false \
+    MAX_UPLOAD_MB=10 \
     PORT=7860
 
 RUN apt-get update && apt-get install -y --no-install-recommends \

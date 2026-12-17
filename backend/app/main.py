@@ -1,4 +1,6 @@
+import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,6 +11,8 @@ from app.api.routes_health import router as health_router
 from app.config import get_settings
 from app.retrieval.vector_store import clear_vector_store_cache
 
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,6 +20,31 @@ async def lifespan(app: FastAPI):
     _ = settings.resolved_storage_dir
     if settings.qdrant_mode == "local":
         _ = settings.resolved_qdrant_path
+    if settings.auto_seed_sample_docs:
+        try:
+            from app.ingestion.pipeline import ingest_document_file
+            from app.ingestion.sample_docs import generate_sample_corpus
+            from app.llm import LLMService
+            from app.retrieval.vector_store import get_vector_store
+            from app.storage.manifest import DocumentStore
+
+            store = DocumentStore(settings.resolved_storage_dir)
+            if not store.list_documents():
+                vs = get_vector_store(settings)
+                llm = LLMService(settings)
+                sample_dir = Path(settings.resolved_storage_dir) / "_demo_corpus"
+                for pdf_path in generate_sample_corpus(sample_dir):
+                    ingest_document_file(
+                        source_bytes=pdf_path.read_bytes(),
+                        filename=pdf_path.name,
+                        settings=settings,
+                        store=store,
+                        vector_store=vs,
+                        llm_service=llm,
+                    )
+                logger.info("Auto-seeded sample corpus for public demo startup.")
+        except Exception as exc:
+            logger.warning("Auto-seed on startup failed (%s): %s", type(exc).__name__, exc)
     try:
         yield
     finally:

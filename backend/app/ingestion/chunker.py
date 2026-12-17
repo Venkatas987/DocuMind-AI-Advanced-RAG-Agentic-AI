@@ -73,7 +73,10 @@ def chunk_extracted_elements(
 
         if elem.element_type == "table":
             flush_text_buffer()
-            for table_piece in _split_markdown_table(text, max_chars=max(chunk_size, 1400)):
+            table_text = text
+            if elem.section and not table_text.startswith(f"[Table: {elem.section}]"):
+                table_text = f"[Table: {elem.section}]\n{table_text}"
+            for table_piece in _split_markdown_table(table_text, max_chars=max(chunk_size, 1400)):
                 chunks.append(
                     DocumentChunk(
                         chunk_id=f"{doc_id}_p{elem.page_number}_c{chunk_counter}",

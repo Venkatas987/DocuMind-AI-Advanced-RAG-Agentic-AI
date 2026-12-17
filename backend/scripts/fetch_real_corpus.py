@@ -235,6 +235,7 @@ def _create_scanned_pdf_from_pages(
 def _create_docx_from_text(src_txt: Path, out_docx: Path, title: str, max_chars: int = 18000) -> None:
     """Wrap real public text/markdown content into a DOCX file for DOCX ingestion evaluation."""
     import re
+
     from docx import Document
 
     text = src_txt.read_text(encoding="utf-8", errors="ignore")[:max_chars]

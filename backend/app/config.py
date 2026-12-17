@@ -40,9 +40,14 @@ class Settings(BaseSettings):
     vision_chart_enrichment: bool = True
     reranker_backend: Literal["auto", "flashrank", "heuristic", "none"] = "auto"
 
-    # Chunking & retrieval defaults
-    chunk_size: int = 900
-    chunk_overlap: int = 150
+    # Public demo guardrails (used on Hugging Face Spaces)
+    public_demo_mode: bool = False
+    auto_seed_sample_docs: bool = False
+    allow_public_uploads: bool = True
+
+    # Chunking & retrieval defaults (tuned on dev split, n=51)
+    chunk_size: int = 600
+    chunk_overlap: int = 100
     hybrid_prefetch_limit: int = 24
 
     # API CORS

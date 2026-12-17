@@ -1,0 +1,13 @@
+{
+  "split": "dev",
+  "n": 51,
+  "corpus_chunks": 6588,
+  "cold_embed_plus_flashrank": {
+    "p50_ms": 1531.67,
+    "p95_ms": 2382.92
+  },
+  "cached_embed_and_flashrank": {
+    "p50_ms": 1459.99,
+    "p95_ms": 2779.49
+  }
+}

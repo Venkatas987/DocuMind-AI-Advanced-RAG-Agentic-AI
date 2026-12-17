@@ -1,0 +1,110 @@
+[
+  {
+    "experiment": "flashrank_k10",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8235,
+    "hit_at_15": 0.8824,
+    "mrr": 0.7163,
+    "ndcg_at_5": 0.8729,
+    "p50_ms": 1219.15,
+    "p95_ms": 1794.28,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "flashrank_k15",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8235,
+    "hit_at_15": 0.8824,
+    "mrr": 0.7271,
+    "ndcg_at_5": 0.8757,
+    "p50_ms": 2328.56,
+    "p95_ms": 3344.69,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "flashrank_k25",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8431,
+    "hit_at_15": 0.9412,
+    "mrr": 0.7386,
+    "ndcg_at_5": 0.8841,
+    "p50_ms": 3761.11,
+    "p95_ms": 5924.92,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "flashrank_k15_cond_rewrite",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8235,
+    "hit_at_15": 0.8824,
+    "mrr": 0.7271,
+    "ndcg_at_5": 0.8757,
+    "p50_ms": 2038.7,
+    "p95_ms": 4243.16,
+    "rewrites_triggered": 1
+  },
+  {
+    "experiment": "chunk_600_100",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8431,
+    "hit_at_15": 0.902,
+    "mrr": 0.7484,
+    "ndcg_at_5": 0.9302,
+    "p50_ms": 1792.62,
+    "p95_ms": 2705.26,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "chunk_1200_150",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8627,
+    "hit_at_15": 0.9216,
+    "mrr": 0.7229,
+    "ndcg_at_5": 0.8775,
+    "p50_ms": 1726.98,
+    "p95_ms": 2442.12,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "chunk_900_150_table_title",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8235,
+    "hit_at_15": 0.8824,
+    "mrr": 0.7408,
+    "ndcg_at_5": 0.8793,
+    "p50_ms": 1628.88,
+    "p95_ms": 2269.13,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "embed_BAAI/bge-small-en-v1.5",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.7843,
+    "hit_at_15": 0.902,
+    "mrr": 0.7173,
+    "ndcg_at_5": 0.8548,
+    "p50_ms": 1881.13,
+    "p95_ms": 2535.36,
+    "rewrites_triggered": 0
+  },
+  {
+    "experiment": "embed_intfloat/e5-small-v2",
+    "split": "dev",
+    "n": 51,
+    "hit_at_5": 0.8039,
+    "hit_at_15": 0.9216,
+    "mrr": 0.7173,
+    "ndcg_at_5": 0.8586,
+    "p50_ms": 1907.56,
+    "p95_ms": 2627.93,
+    "rewrites_triggered": 0
+  }
+]

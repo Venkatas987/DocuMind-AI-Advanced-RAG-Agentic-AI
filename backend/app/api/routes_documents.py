@@ -49,6 +49,11 @@ async def upload_document(
     store: DocumentStore = Depends(get_store),
 ) -> DocumentRecord:
     _upload_limiter.check(request)
+    if not settings.allow_public_uploads:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public uploads are disabled in sample-only demo mode. Use the pre-loaded sample documents.",
+        )
     raw_bytes = await file.read()
     filename = file.filename or "uploaded_document.pdf"
     vector_store = get_vector_store(settings)
@@ -122,6 +127,11 @@ async def upload_document_async(
 ) -> dict[str, Any]:
     """Queue document ingestion in the background and return a job status ID."""
     _upload_limiter.check(request)
+    if not settings.allow_public_uploads:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public uploads are disabled in sample-only demo mode. Use the pre-loaded sample documents.",
+        )
     raw_bytes = await file.read()
     filename = file.filename or "uploaded_document.pdf"
     job_id = f"job_{uuid.uuid4().hex[:12]}"
