@@ -8,7 +8,7 @@
 - Set screen resolution to **1920x1080** (or 1280x720) with browser zoom at **100%**.
 - Close all private tabs, notifications, and `.env` / Google AI Studio tabs (never show your `GEMINI_API_KEY`).
 - Do a **5-second mic test** and play it back to check clarity.
-- Make sure Docker (`docker compose up`) or the HF Space is already warmed up with the **pre-loaded sample documents** (`Acme_Q3_2026_Financial_Performance.pdf`, `Acme_Q4_2026_Strategic_Outlook_Scanned.pdf`, `02_NIST_AI_RMF_Report.pdf`, `03_Enterprise_AI_Procurement_Policy.docx`, `04_RAG_Incident_Runbook.txt`).
+- Make sure Docker (`docker compose up`) or your deployment is already warmed up with the **pre-loaded sample documents** (`Acme_Q3_2026_Financial_Performance.pdf`, `Acme_Q4_2026_Strategic_Outlook_Scanned.pdf`, `02_NIST_AI_RMF_Report.pdf`, `03_Enterprise_AI_Procurement_Policy.docx`, `04_RAG_Incident_Runbook.txt`).
 
 ### Shots & Exact Questions
 1. **Shot 1 (0:00–0:20) — Hook & Workbench Tour:**  
@@ -138,7 +138,7 @@
     - *RAGAS:* An LLM-as-judge toolkit for scoring answer faithfulness, relevancy, and context quality.  
     - Step 1: Faithfulness checks if the answer sticks to the retrieved chunks.  
     - Step 2: Context Precision/Recall check if retrieval found the right evidence.  
-    - Step 3: Note honestly: `test` RAGAS is not measured yet due to Gemini's 500/day free limit.
+    - Step 3: On `test (n=15)` (`gemini-3.5-flash-lite` judge, `strictness=1`), Faithfulness was `0.6822`, Answer Relevancy `0.6114`, Context Precision `0.8578`, and Context Recall `0.9333`.
 
 16. **How do you stop hallucinations ("I don't know" gate)?**  
     - *Relevance gate:* A check before calling Gemini to refuse off-topic questions.  
@@ -210,14 +210,14 @@
    Yes—each question is `~0.02`, which is why we added 95% bootstrap CIs (`[0.71, 0.92]` vs `[0.47, 0.75]`).
 4. **"Why is FlashRank taking `~1.96s` p50?"**  
    Running `ms-marco-MiniLM-L-12-v2` on CPU takes ~1.4–1.9s for 15 passages; in production I'd run it on GPU or use `k=10`.
-5. **"Why isn't RAGAS measured on `test` yet?"**  
-   Gemini's `500/day` free-tier quota ran out during `dev`, and I refused to fabricate numbers or bypass limits.
+5. **"Why are `test` RAGAS Faithfulness (`0.68`) and Answer Relevancy (`0.61`) lower than Context Recall (`0.93`)?"**  
+   Because `"I don't know"` refusals score `0.0` on Answer Relevancy, and strictness=1 penalizes concise answers on dense academic PDFs.
 6. **"Can prompt injection still bypass your regex?"**  
    Yes—regex is just layer 1; `<document_context>` delimiters and the data-only system prompt provide defense in depth.
 7. **"Why did `1/51` answerable `test` questions get refused by the IDK gate?"**  
    A paraphrased question had low content-word overlap (`< 0.20`), which is the real precision/recall trade-off of blocking `9/10` off-topic queries.
-8. **"What happens when Hugging Face Spaces sleeps?"**  
-   Free Space disk is ephemeral, so uploaded files wipe; we ship pre-indexed shareable docs + `AUTO_SEED_SAMPLE_DOCS=true` so the demo recovers automatically.
+8. **"What happens if the Oracle VM or Docker container restarts?"**  
+   Named Docker volumes (`qdrant_data`, `documind_storage`) preserve vectors and files across restarts; if wiped on a fresh host, `AUTO_SEED_SAMPLE_DOCS=true` + `preindexed_storage` re-seeds Qdrant without running Docling.
 9. **"Are your prose claims NLI-verified against chunks?"**  
    No—citation chips/pages/bboxes are 100% verified against Qdrant, but sentence-level NLI claim checking is future work.
 10. **"Why did you stop using the 94 MB OWASP PDF in Git?"**  

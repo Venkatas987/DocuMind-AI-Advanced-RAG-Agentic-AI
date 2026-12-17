@@ -1,7 +1,7 @@
 # DocuMind AI — Multimodal RAG & Agentic AI Platform
 
-> **Live Demo:** *Pending manual Hugging Face Spaces push — see [deploy/huggingface/README.md](deploy/huggingface/README.md)*  
-> **Demo Video:** *Pending recording — see shot-by-shot script in [docs/PORTFOLIO_AND_INTERVIEW.md](docs/PORTFOLIO_AND_INTERVIEW.md)*
+> **Demo Video:** *Pending recording — see shot-by-shot script in [docs/PORTFOLIO_AND_INTERVIEW.md](docs/PORTFOLIO_AND_INTERVIEW.md)*  
+> **Run it yourself:** `docker compose up --build` locally, or follow [deploy/oracle/README.md](deploy/oracle/README.md) to self-host on Oracle Cloud Always Free (`A1.Flex`, Arm64) with automatic HTTPS *(live link will be added once verified)*
 
 DocuMind AI is an open-source, zero-cost-stack **Multimodal RAG & Agentic AI Workbench** built with **FastAPI, LangGraph, Qdrant, Docling, RapidOCR, Sentence-Transformers, FlashRank, Gemini API, and Next.js**.
 
@@ -86,9 +86,9 @@ Settings were tuned on **`dev` only**; code was frozen at commit **`e95d222`** b
 
 ## Honest Limitations
 - **Faithfulness & Answer Relevancy:** On real technical/academic PDFs (`test, n=15`), RAGAS Faithfulness (`0.6822`) and Answer Relevancy (`0.6114`, `strictness=1`) are lower than Context Recall (`0.9333`), partly because `"I don't know"` refusals score `0.0` on Answer Relevancy.
-- **CPU reranking latency:** FlashRank `ms-marco-MiniLM-L-12-v2` takes `1960.81 ms` p50 (`3370.93 ms` p95) on CPU.
+- **CPU reranking latency & RAM:** FlashRank `ms-marco-MiniLM-L-12-v2` takes `1960.81 ms` p50 (`3370.93 ms` p95) on CPU. Measured `docker stats` across all 3 containers during live queries is `~2.11 GiB` (`backend` `1.93 GiB`, `qdrant` `98 MiB`, `frontend` `78 MiB`), so **4 GB RAM minimum** is recommended.
 - **Chart understanding:** Relies on Gemini Vision + RapidOCR; failures are logged and surfaced as `chart not described` warnings and counted in `/api/health`.
-- **Single-process local Qdrant & ephemeral HF disk:** `QDRANT_MODE=local` uses a file lock (use `QDRANT_MODE=remote` in Docker Compose); free HF Spaces sleep/restart wipes disk, mitigated by pre-indexed demo data + `AUTO_SEED_SAMPLE_DOCS=true`.
+- **Single-process local Qdrant & startup seeding:** `QDRANT_MODE=local` uses a file lock (use `QDRANT_MODE=remote` in Docker Compose); pre-indexed demo data + `AUTO_SEED_SAMPLE_DOCS=true` lets public deployments seed Qdrant on startup without running Docling.
 
 ---
 
@@ -106,4 +106,4 @@ python backend/app/evaluation/runner_v3.py --split test --skip-ragas
 ```
 
 - [ADR-001: Qdrant](docs/adr/ADR-001-qdrant.md) | [ADR-002: Hybrid Search](docs/adr/ADR-002-hybrid-search.md) | [ADR-003: FlashRank](docs/adr/ADR-003-flashrank-reranker.md) | [ADR-004: Embeddings & Chunking](docs/adr/ADR-004-embeddings-and-chunking.md)
-- [Demo Seed Licenses](SEED_DOCS_LICENSES.md) | [Hugging Face Spaces Guide](deploy/huggingface/README.md) | [Interview & Demo Script](docs/PORTFOLIO_AND_INTERVIEW.md) | [MIT License](LICENSE)
+- [Demo Seed Licenses](SEED_DOCS_LICENSES.md) | [Oracle Cloud Deployment Guide](deploy/oracle/README.md) | [Interview & Demo Script](docs/PORTFOLIO_AND_INTERVIEW.md) | [MIT License](LICENSE)
