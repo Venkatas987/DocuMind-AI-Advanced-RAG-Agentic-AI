@@ -25,6 +25,7 @@ data/eval_corpus/*.pdf
 data/eval_corpus/*.txt
 data/eval_corpus/*.md
 data/eval_corpus/*.docx
+data/sample_docs/01_RAG_Lewis_et_al_Paper.pdf
 
 # OS & Editors
 .DS_Store
