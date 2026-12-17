@@ -1,0 +1,10 @@
+DOCUMIND AI — PRODUCTION INCIDENT RUNBOOK
+Version: 2.4 | Updated: November 2026
+
+1. High Retrieval Latency (> 2500ms)
+- Check Qdrant collection segment count and HNSW ef_construct / ef parameters.
+- Verify FlashRank cross-encoder batch size is capped at 15 candidates.
+
+2. Gemini Free-Tier 429 Rate Limits
+- Exponential backoff retry starts at 4 seconds (up to 3 attempts).
+- If quota is exhausted, switch to extractive fallback mode temporarily.

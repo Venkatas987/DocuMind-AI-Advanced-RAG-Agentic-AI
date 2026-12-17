@@ -167,3 +167,59 @@ def test_async_upload_stream_and_answer_cache(tmp_path: Path, monkeypatch) -> No
     assert data["retrieval_stats"].get("cache_hit") is True
     get_settings.cache_clear()
     clear_vector_store_cache()
+
+
+def test_daily_gemini_cap_returns_polite_message(tmp_path: Path, monkeypatch) -> None:
+    from app.config import get_settings
+    from app.llm import DailyQuotaExceededError, check_and_increment_daily_cap, reset_daily_cap_for_tests
+
+    clear_vector_store_cache()
+    reset_daily_cap_for_tests()
+    monkeypatch.setenv("QDRANT_MODE", "local")
+    monkeypatch.setenv("QDRANT_PATH", str(tmp_path / "qdrant"))
+    monkeypatch.setenv("STORAGE_DIR", str(tmp_path / "storage"))
+    monkeypatch.setenv("LOCAL_EMBEDDINGS_ENABLED", "false")
+    monkeypatch.setenv("RERANKER_BACKEND", "heuristic")
+    monkeypatch.setenv("GEMINI_API_KEY", "fake-test-key")
+    monkeypatch.setenv("GEMINI_DAILY_CAP", "2")
+    get_settings.cache_clear()
+
+    # Cap allows 2 calls, 3rd raises DailyQuotaExceededError
+    check_and_increment_daily_cap(2)
+    check_and_increment_daily_cap(2)
+    try:
+        check_and_increment_daily_cap(2)
+        raise AssertionError("Expected DailyQuotaExceededError")
+    except DailyQuotaExceededError as exc:
+        assert "Demo limit reached for today, please try again tomorrow." in str(exc)
+
+    # Seed 1 chunk so qa_synthesis_node calls LLMService (which hits the daily cap)
+    from app.config import get_settings as _gs
+
+    vs = get_vector_store(_gs())
+    vs.upsert_chunks(
+        [
+            DocumentChunk(
+                chunk_id="cap_p1",
+                doc_id="cap_doc",
+                doc_name="policy.txt",
+                page_number=1,
+                chunk_index=0,
+                element_type="text",
+                content="Policy rule: AES-256 encryption is mandatory for all documents.",
+            )
+        ]
+    )
+
+    # Also verify /api/query surfaces HTTP 429 with that exact message
+    client = TestClient(app)
+    resp = client.post(
+        "/api/query",
+        json={"query": "What encryption is mandatory for documents?", "mode": "qa"},
+    )
+    assert resp.status_code == 429
+    assert resp.json()["detail"] == "Demo limit reached for today, please try again tomorrow."
+
+    reset_daily_cap_for_tests()
+    get_settings.cache_clear()
+    clear_vector_store_cache()

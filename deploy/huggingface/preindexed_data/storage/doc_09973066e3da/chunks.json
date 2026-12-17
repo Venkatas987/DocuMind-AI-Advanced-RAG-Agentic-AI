@@ -1,0 +1,224 @@
+[
+  {
+    "chunk_id": "doc_09973066e3da_p1_c0",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 1,
+    "chunk_index": 0,
+    "element_type": "text",
+    "section": "Acme Cloud Systems - Q3 2026 Financial & Operational Report",
+    "content": "Acme Cloud Systems - Q3 2026 Financial & Operational Report",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.0776,
+      "right": 0.7519,
+      "bottom": 0.1264
+    },
+    "token_estimate": 14,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p1_c1",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 1,
+    "chunk_index": 1,
+    "element_type": "text",
+    "section": "Executive Summary",
+    "content": "Executive Summary\n\nIn Q3 2026, Acme Cloud Systems delivered total revenue of $205.0 million, representing 34.0% year-over-year (YoY) growth compared to $153.0 million in Q3 2025. Non-GAAP operating margin expanded to 21.4%, driven by strong enterprise adoption of the AI Inference API and higher utilization across multi-tenant GPU clusters.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.144,
+      "right": 0.8712,
+      "bottom": 0.2425
+    },
+    "token_estimate": 85,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p1_c2",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 1,
+    "chunk_index": 2,
+    "element_type": "text",
+    "section": "Executive Summary",
+    "content": "Net Dollar Retention (NDR) reached 124%, while total enterprise customers spending over $100,000 ARR grew to 482 (up from 365 a year earlier). Free cash flow in Q3 2026 totaled $38.6 million (18.8% FCF margin). Headcount stood at 1,140 full-time employees at quarter end.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.2593,
+      "right": 0.8608,
+      "bottom": 0.3094
+    },
+    "token_estimate": 67,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p1_c3",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 1,
+    "chunk_index": 3,
+    "element_type": "text",
+    "section": "Key Q3 2026 Milestones",
+    "content": "Key Q3 2026 Milestones\n\n1. Launched Qdrant-backed hybrid retrieval connectors for enterprise knowledge bases, reducing customer RAG onboarding time by 45%. 2. Signed a 3-year $18.5 million strategic expansion with Meridian Health Group. 3. Maintained 99.96% platform availability across US-East, US-West, and EU-Central regions.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.3296,
+      "right": 0.8684,
+      "bottom": 0.4281
+    },
+    "token_estimate": 82,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p2_c4",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 2,
+    "chunk_index": 4,
+    "element_type": "text",
+    "section": "Segment Performance Breakdown & Revenue Trajectory",
+    "content": "Segment Performance Breakdown & Revenue Trajectory\n\nTable 1 summarizes Q3 2026 revenue, YoY growth, gross margin, and Annual Recurring Revenue (ARR) across Acme Cloud Systems' four operating segments.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.0776,
+      "right": 0.8725,
+      "bottom": 0.1743
+    },
+    "token_estimate": 50,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p2_c5",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 2,
+    "chunk_index": 5,
+    "element_type": "table",
+    "section": "Segment Performance Breakdown & Revenue Trajectory",
+    "content": "[Table: Segment Performance Breakdown & Revenue Trajectory]\n| Segment               | Q3 2026 Revenue ($M)   | YoY Growth   | Gross Margin   | Ending ARR ($M)   |\n|-----------------------|------------------------|--------------|----------------|-------------------|\n| Cloud Platform        | $96.0M                 | +35.2%       | 73.5%          | $388.0M           |\n| AI Inference API      | $58.0M                 | +68.4%       | 64.2%          | $236.0M           |\n| Enterprise Support    | $33.0M                 | +14.8%       | 79.0%          | $134.0M           |\n| Professional Services | $18.0M                 | +9.1%        | 41.5%          | $22.0M            |\n| Total Consolidated    | $205.0M                | +34.0%       | 69.1%          | $780.0M           |",
+    "markdown_table": "| Segment               | Q3 2026 Revenue ($M)   | YoY Growth   | Gross Margin   | Ending ARR ($M)   |\n|-----------------------|------------------------|--------------|----------------|-------------------|\n| Cloud Platform        | $96.0M                 | +35.2%       | 73.5%          | $388.0M           |\n| AI Inference API      | $58.0M                 | +68.4%       | 64.2%          | $236.0M           |\n| Enterprise Support    | $33.0M                 | +14.8%       | 79.0%          | $134.0M           |\n| Professional Services | $18.0M                 | +9.1%        | 41.5%          | $22.0M            |\n| Total Consolidated    | $205.0M                | +34.0%       | 69.1%          | $780.0M           |",
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1254,
+      "top": 0.1868,
+      "right": 0.8741,
+      "bottom": 0.3243
+    },
+    "token_estimate": 195,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p2_c6",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 2,
+    "chunk_index": 6,
+    "element_type": "chart",
+    "section": "Segment Performance Breakdown & Revenue Trajectory",
+    "content": "Caption: Figure 1: Quarterly Segment Revenue Progression ($M)\nChart/Figure OCR text: QuarterlySegmentRevenue（$M）-Q42025toQ32026\n100\n96\nCloud Platform($M)\nAlInferenceAPI($M)\n84\n80\nEnterprise Support($M)\nRevenue($ Millions)\n71\n62\n60\n58\n42\n40\n31\n31\n33\n28\n29\n24\n20\nQ42025\nQ12026\nQ22026\nQ32026",
+    "markdown_table": null,
+    "chart_summary": "Caption: Figure 1: Quarterly Segment Revenue Progression ($M)\nChart/Figure OCR text: QuarterlySegmentRevenue（$M）-Q42025toQ32026\n100\n96\nCloud Platform($M)\nAlInferenceAPI($M)\n84\n80\nEnterprise Support($M)\nRevenue($ Millions)\n71\n62\n60\n58\n42\n40\n31\n31\n33\n28\n29\n24\n20\nQ42025\nQ12026\nQ22026\nQ32026",
+    "bbox": {
+      "left": 0.1494,
+      "top": 0.3984,
+      "right": 0.8492,
+      "bottom": 0.6549
+    },
+    "token_estimate": 72,
+    "metadata": {
+      "figure_path": "D:\\projects\\Documind AI\\deploy\\huggingface\\preindexed_data\\storage\\doc_09973066e3da\\figures\\p2_fig1.png"
+    }
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p2_c7",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 2,
+    "chunk_index": 7,
+    "element_type": "text",
+    "section": "Segment Performance Breakdown & Revenue Trajectory",
+    "content": "Figure 1: Quarterly Segment Revenue Progression ($M)",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.361,
+      "right": 0.687,
+      "bottom": 0.3762
+    },
+    "token_estimate": 13,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p3_c8",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 3,
+    "chunk_index": 8,
+    "element_type": "text",
+    "section": "Capital Expenditures, Risks, and Regional Performance",
+    "content": "Capital Expenditures, Risks, and Regional Performance",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.0776,
+      "right": 0.7159,
+      "bottom": 0.1264
+    },
+    "token_estimate": 13,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p3_c9",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 3,
+    "chunk_index": 9,
+    "element_type": "text",
+    "section": "Capital Allocation & Infrastructure",
+    "content": "Capital Allocation & Infrastructure\n\nQ3 2026 capital expenditures totaled $31.2 million, focused primarily on NVMe storage clusters and regional edge caching nodes. R&D; investment represented 24.5% of revenue ($50.2 million), prioritizing multi-agent workflow reliability and low-latency OCR pipelines.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.144,
+      "right": 0.8713,
+      "bottom": 0.2236
+    },
+    "token_estimate": 75,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_09973066e3da_p3_c10",
+    "doc_id": "doc_09973066e3da",
+    "doc_name": "Acme_Q3_2026_Financial_Performance.pdf",
+    "page_number": 3,
+    "chunk_index": 10,
+    "element_type": "text",
+    "section": "Regional Revenue Mix & Risk Factors",
+    "content": "Regional Revenue Mix & Risk Factors\n\nNorth America accounted for 61% of Q3 revenue ($125.1 million) with a 71.5% gross margin. EMEA generated 25% ($51.2 million, 66.0% gross margin), and APAC contributed 14% ($28.7 million, 62.4% gross margin). Primary risk factors include GPU supply allocation bottlenecks, foreign exchange volatility in EUR/USD, and rising enterprise data-residency requirements.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.2438,
+      "right": 0.8436,
+      "bottom": 0.3423
+    },
+    "token_estimate": 99,
+    "metadata": {}
+  }
+]

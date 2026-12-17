@@ -1,0 +1,28 @@
+{
+  "doc_id": "doc_4ff5fc4e188f",
+  "filename": "04_RAG_Incident_Runbook.txt",
+  "file_type": "txt",
+  "file_size_bytes": 459,
+  "page_count": 1,
+  "chunk_count": 1,
+  "table_count": 0,
+  "chart_count": 0,
+  "chart_not_described_count": 0,
+  "ocr_page_count": 0,
+  "status": "ready",
+  "error": null,
+  "warnings": [],
+  "created_at": "2026-12-17T11:40:17.538473Z",
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 1020,
+      "height": 1320,
+      "image_url": "/api/documents/doc_4ff5fc4e188f/pages/1/image",
+      "has_ocr": false,
+      "element_counts": {
+        "text": 1
+      }
+    }
+  ]
+}

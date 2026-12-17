@@ -1,6 +1,8 @@
 import base64
+import datetime
 import json
 import re
+import threading
 import time
 from collections.abc import Callable
 from pathlib import Path
@@ -16,6 +18,31 @@ T = TypeVar("T")
 _EMBEDDER_CACHE: dict[str, Any] = {}
 _QUERY_EMBED_CACHE: dict[tuple[str, str], list[float]] = {}
 _JSON_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE | re.MULTILINE)
+_DAILY_CAP_LOCK = threading.Lock()
+_DAILY_CAP_STATE: dict[str, Any] = {"date": "", "count": 0}
+
+
+class DailyQuotaExceededError(RuntimeError):
+    """Raised when the global daily Gemini call cap is reached."""
+
+
+def reset_daily_cap_for_tests() -> None:
+    with _DAILY_CAP_LOCK:
+        _DAILY_CAP_STATE["date"] = ""
+        _DAILY_CAP_STATE["count"] = 0
+
+
+def check_and_increment_daily_cap(cap: int) -> None:
+    if cap <= 0:
+        return
+    today = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%d")
+    with _DAILY_CAP_LOCK:
+        if _DAILY_CAP_STATE["date"] != today:
+            _DAILY_CAP_STATE["date"] = today
+            _DAILY_CAP_STATE["count"] = 0
+        if _DAILY_CAP_STATE["count"] >= cap:
+            raise DailyQuotaExceededError("Demo limit reached for today, please try again tomorrow.")
+        _DAILY_CAP_STATE["count"] += 1
 
 
 class LLMService:
@@ -58,6 +85,7 @@ class LLMService:
 
     def _call_with_retry(self, fn: Callable[[], T]) -> T:
         """Retry Gemini calls when hitting free-tier rate limits (429 / ResourceExhausted)."""
+        check_and_increment_daily_cap(self.settings.gemini_daily_cap)
         max_retries = max(1, self.settings.gemini_max_retries)
         base_delay = max(1.0, self.settings.gemini_retry_delay_seconds)
 

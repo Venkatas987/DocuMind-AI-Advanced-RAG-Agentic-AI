@@ -1,0 +1,284 @@
+[
+  {
+    "chunk_id": "doc_e2573f2b7367_p1_c0",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 1,
+    "chunk_index": 0,
+    "element_type": "text",
+    "section": "Acme Cloud Systems - Q4 2026 Strategic Outlook & Operational Plan",
+    "content": "Acme Cloud Systems - Q4 2026 Strategic Outlook & Operational Plan",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.0776,
+      "right": 0.8695,
+      "bottom": 0.1264
+    },
+    "token_estimate": 16,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p1_c1",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 1,
+    "chunk_index": 1,
+    "element_type": "text",
+    "section": "Q4 2026 Financial Guidance",
+    "content": "Q4 2026 Financial Guidance\n\nFor Q4 2026, management guides total consolidated revenue between $224.0 million and $230.0 million (midpoint $227.0 million, representing +36.5% YoY growth). Non-GAAP operating margin is projected at 22.8%, while ending ARR is forecasted to surpass $860.0 million.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.144,
+      "right": 0.8725,
+      "bottom": 0.2236
+    },
+    "token_estimate": 73,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p1_c2",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 1,
+    "chunk_index": 2,
+    "element_type": "text",
+    "section": "Q4 Segment Revenue Targets",
+    "content": "Q4 Segment Revenue Targets",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.2438,
+      "right": 0.4285,
+      "bottom": 0.259
+    },
+    "token_estimate": 6,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p1_c3",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 1,
+    "chunk_index": 3,
+    "element_type": "table",
+    "section": "Q4 Segment Revenue Targets",
+    "content": "[Table: Q4 Segment Revenue Targets]\n| Segment                         | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   |\n|---------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|\n| Cloud Platform                  | $103.5M                                                                        | +36.0%                                                                         | 74.5%                                                                          | Multi-region replication                                                       |",
+    "markdown_table": "| Segment                         | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   |\n|---------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|\n| Cloud Platform                  | $103.5M                                                                        | +36.0%                                                                         | 74.5%                                                                          | Multi-region replication                                                       |\n| AI Inference API                | $71.0M                                                                         | +74.2%                                                                         | 67.5%                                                                          | H200 cluster rollout                                                           |\n| Enterprise Support              | $34.5M                                                                         | +15.5%                                                                         | 79.5%                                                                          | 99.99% SLA tier upgrades                                                       |\n| Professional Services           | $18.0M                                                                         | +6.0%                                                                          | 42.0%                                                                          | Custom agentic workflows                                                       |\n| Total Guidance Midpoint $227.0M | Total Guidance Midpoint $227.0M                                                | +36.5%                                                                         | 70.8%                                                                          | Enterprise AI adoption                                                         |",
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1128,
+      "top": 0.2684,
+      "right": 0.8858,
+      "bottom": 0.406
+    },
+    "token_estimate": 278,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p1_c4",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 1,
+    "chunk_index": 4,
+    "element_type": "table",
+    "section": "Q4 Segment Revenue Targets",
+    "content": "[Table: Q4 Segment Revenue Targets]\n| Segment                         | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   |\n| AI Inference API                | $71.0M                                                                         | +74.2%                                                                         | 67.5%                                                                          | H200 cluster rollout                                                           |\n| Enterprise Support              | $34.5M                                                                         | +15.5%                                                                         | 79.5%                                                                          | 99.99% SLA tier upgrades                                                       |",
+    "markdown_table": "| Segment                         | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   |\n|---------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|\n| Cloud Platform                  | $103.5M                                                                        | +36.0%                                                                         | 74.5%                                                                          | Multi-region replication                                                       |\n| AI Inference API                | $71.0M                                                                         | +74.2%                                                                         | 67.5%                                                                          | H200 cluster rollout                                                           |\n| Enterprise Support              | $34.5M                                                                         | +15.5%                                                                         | 79.5%                                                                          | 99.99% SLA tier upgrades                                                       |\n| Professional Services           | $18.0M                                                                         | +6.0%                                                                          | 42.0%                                                                          | Custom agentic workflows                                                       |\n| Total Guidance Midpoint $227.0M | Total Guidance Midpoint $227.0M                                                | +36.5%                                                                         | 70.8%                                                                          | Enterprise AI adoption                                                         |",
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1128,
+      "top": 0.2684,
+      "right": 0.8858,
+      "bottom": 0.406
+    },
+    "token_estimate": 278,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p1_c5",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 1,
+    "chunk_index": 5,
+    "element_type": "table",
+    "section": "Q4 Segment Revenue Targets",
+    "content": "[Table: Q4 Segment Revenue Targets]\n| Segment                         | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   |\n| Professional Services           | $18.0M                                                                         | +6.0%                                                                          | 42.0%                                                                          | Custom agentic workflows                                                       |\n| Total Guidance Midpoint $227.0M | Total Guidance Midpoint $227.0M                                                | +36.5%                                                                         | 70.8%                                                                          | Enterprise AI adoption                                                         |",
+    "markdown_table": "| Segment                         | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   | Q4 2026 Target ($M)Projected YoY Growth Target Gross Margin Primary Catalyst   |\n|---------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|\n| Cloud Platform                  | $103.5M                                                                        | +36.0%                                                                         | 74.5%                                                                          | Multi-region replication                                                       |\n| AI Inference API                | $71.0M                                                                         | +74.2%                                                                         | 67.5%                                                                          | H200 cluster rollout                                                           |\n| Enterprise Support              | $34.5M                                                                         | +15.5%                                                                         | 79.5%                                                                          | 99.99% SLA tier upgrades                                                       |\n| Professional Services           | $18.0M                                                                         | +6.0%                                                                          | 42.0%                                                                          | Custom agentic workflows                                                       |\n| Total Guidance Midpoint $227.0M | Total Guidance Midpoint $227.0M                                                | +36.5%                                                                         | 70.8%                                                                          | Enterprise AI adoption                                                         |",
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1128,
+      "top": 0.2684,
+      "right": 0.8858,
+      "bottom": 0.406
+    },
+    "token_estimate": 278,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p2_c6",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 2,
+    "chunk_index": 6,
+    "element_type": "text",
+    "section": "ACME CLOUD SYSTEMS — INTERNAL OPERATIONS DIRÉSTAVEED MEMO",
+    "content": "ACME CLOUD SYSTEMS — INTERNAL OPERATIONS DIRÉSTAVEED MEMO\n\nDocument Reference: OPS-2026-Q4-019 | Classification: Internal Date: October 14, 2026 | Author: VP Infrastructure & Security",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1541,
+      "top": 0.1195,
+      "right": 0.8257,
+      "bottom": 0.1726
+    },
+    "token_estimate": 45,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p2_c7",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 2,
+    "chunk_index": 7,
+    "element_type": "text",
+    "section": "1. Q4 GPU Cluster Expansion Budget",
+    "content": "1. Q4 GPU Cluster Expansion Budget\n\nApproved capital allocation for Q4 2026 GPU inference clusters is $48.0 million, targeting 1,200 additional H200 accelerators across US-East and Erapkftareionerence cost reduction is 22% per million tokens once Phase 2 racks enter production on November 18, 2026.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1541,
+      "top": 0.1974,
+      "right": 0.5583,
+      "bottom": 0.2786
+    },
+    "token_estimate": 74,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p2_c8",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 2,
+    "chunk_index": 8,
+    "element_type": "text",
+    "section": "2. Enterprise Pricing & SLA Commitments",
+    "content": "2. Enterprise Pricing & SLA Commitments\n\nDedicated tenant SLA increases from 99.95% to 99.99% uptime starting December 1, 2026. Batch embedding endpoints receive a 15% volume discount above 500M tokens per month.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1541,
+      "top": 0.2946,
+      "right": 0.5969,
+      "bottom": 0.3573
+    },
+    "token_estimate": 53,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p2_c9",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 2,
+    "chunk_index": 9,
+    "element_type": "text",
+    "section": "3. Security Compliance & Audit Schedule",
+    "content": "3. Security Compliance & Audit Schedule\n\nSOC 2 Type II surveillance audit concludes November 25, 2026 with zero critical findings. ISO 27001 recertification for EMEA sovereign cloud zones completes December 12, 2026.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1547,
+      "top": 0.3628,
+      "right": 0.5615,
+      "bottom": 0.4263
+    },
+    "token_estimate": 54,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p2_c10",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 2,
+    "chunk_index": 10,
+    "element_type": "text",
+    "section": "4. Primary Operational Risk Watchlist",
+    "content": "4. Primary Operational Risk Watchlist\n\nLead times for liquid-cooling manifolds remain 7 to 9 weeks; secondary supplier contract with Nordic Thermal Systems mitigates single-vendor dependency.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1547,
+      "top": 0.4314,
+      "right": 0.5474,
+      "bottom": 0.4962
+    },
+    "token_estimate": 47,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p3_c11",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 3,
+    "chunk_index": 11,
+    "element_type": "text",
+    "section": "Regional Margin Expansion & Sovereign Cloud Rollout",
+    "content": "Regional Margin Expansion & Sovereign Cloud Rollout\n\nGross margin expansion in Q4 2026 relies on higher H200 utilization and localized sovereign cloud deployments across EMEA and APAC. Figure 1 compares Q3 actual regional margins against Q4 targets.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.0776,
+      "right": 0.8302,
+      "bottom": 0.1933
+    },
+    "token_estimate": 62,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p3_c12",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 3,
+    "chunk_index": 12,
+    "element_type": "chart",
+    "section": "Regional Margin Expansion & Sovereign Cloud Rollout",
+    "content": "Caption: Regional Gross Margin Trajectory (%): Q3 Actual vs Q4 Target\nChart/Figure OCR text: 80\nQ3-Actual(%)\nQ4 Target (%)\n75\n74.0%\n71.5%\nMargin\n70\n69.2%\n66.0%\n65.5%\n65\nGross\n62.4%\n60\n55\n50\nNorthAmerica\nEMEA\nAPAC",
+    "markdown_table": null,
+    "chart_summary": "Caption: Regional Gross Margin Trajectory (%): Q3 Actual vs Q4 Target\nChart/Figure OCR text: 80\nQ3-Actual(%)\nQ4 Target (%)\n75\n74.0%\n71.5%\nMargin\n70\n69.2%\n66.0%\n65.5%\n65\nGross\n62.4%\n60\n55\n50\nNorthAmerica\nEMEA\nAPAC",
+    "bbox": {
+      "left": 0.1563,
+      "top": 0.2355,
+      "right": 0.8433,
+      "bottom": 0.4599
+    },
+    "token_estimate": 53,
+    "metadata": {
+      "figure_path": "D:\\projects\\Documind AI\\deploy\\huggingface\\preindexed_data\\storage\\doc_e2573f2b7367\\figures\\p3_fig1.png"
+    }
+  },
+  {
+    "chunk_id": "doc_e2573f2b7367_p3_c13",
+    "doc_id": "doc_e2573f2b7367",
+    "doc_name": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+    "page_number": 3,
+    "chunk_index": 13,
+    "element_type": "text",
+    "section": "Regional Margin Expansion & Sovereign Cloud Rollout",
+    "content": "Regional Gross Margin Trajectory (%): Q3 Actual vs Q4 Target\n\nHeadcount is expected to expand modestly to 1,210 employees (+70 net additions in AI security engineering and solutions architecture). Planned Q4 free cash flow margin is 20.2% (~$45.9 million) despite elevated $48.0 million GPU cluster CapEx.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": {
+      "left": 0.1275,
+      "top": 0.2159,
+      "right": 0.8546,
+      "bottom": 0.5541
+    },
+    "token_estimate": 76,
+    "metadata": {}
+  }
+]

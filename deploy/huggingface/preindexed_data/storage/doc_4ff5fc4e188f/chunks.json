@@ -1,0 +1,17 @@
+[
+  {
+    "chunk_id": "doc_4ff5fc4e188f_p1_c0",
+    "doc_id": "doc_4ff5fc4e188f",
+    "doc_name": "04_RAG_Incident_Runbook.txt",
+    "page_number": 1,
+    "chunk_index": 0,
+    "element_type": "text",
+    "section": "",
+    "content": "DOCUMIND AI — PRODUCTION INCIDENT RUNBOOK\nVersion: 2.4 | Updated: November 2026\n\n1. High Retrieval Latency (> 2500ms)\n- Check Qdrant collection segment count and HNSW ef_construct / ef parameters.\n- Verify FlashRank cross-encoder batch size is capped at 15 candidates.\n\n2. Gemini Free-Tier 429 Rate Limits\n- Exponential backoff retry starts at 4 seconds (up to 3 attempts).\n- If quota is exhausted, switch to extractive fallback mode temporarily.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": null,
+    "token_estimate": 111,
+    "metadata": {}
+  }
+]

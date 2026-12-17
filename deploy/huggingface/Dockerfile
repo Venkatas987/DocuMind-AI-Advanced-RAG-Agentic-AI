@@ -21,6 +21,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     AUTO_SEED_SAMPLE_DOCS=true \
     ALLOW_PUBLIC_UPLOADS=false \
     MAX_UPLOAD_MB=10 \
+    GEMINI_DAILY_CAP=300 \
     PORT=7860
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -40,7 +41,11 @@ WORKDIR /app
 COPY backend/pyproject.toml ./
 RUN pip install --upgrade pip && pip install -e ".[rerank]"
 
+# Pre-download embedding and reranker models during Docker build (not at runtime)
+RUN python -c "from sentence_transformers import SentenceTransformer; from flashrank import Ranker; SentenceTransformer('all-MiniLM-L6-v2'); Ranker(model_name='ms-marco-MiniLM-L-12-v2'); print('Models cached')"
+
 COPY backend/app ./app
+COPY deploy/huggingface/preindexed_data ./preindexed_data
 COPY --from=frontend-builder /web/.next/standalone ./web
 COPY --from=frontend-builder /web/.next/static ./web/.next/static
 COPY deploy/huggingface/start.sh ./start.sh

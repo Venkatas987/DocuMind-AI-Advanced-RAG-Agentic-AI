@@ -1,0 +1,47 @@
+[
+  {
+    "chunk_id": "doc_ccef283d0044_p1_c0",
+    "doc_id": "doc_ccef283d0044",
+    "doc_name": "05_Architecture_Decision_Record.md",
+    "page_number": 1,
+    "chunk_index": 0,
+    "element_type": "text",
+    "section": "ADR-004: Hybrid Retrieval with Qdrant & Local Embeddings",
+    "content": "# ADR-004: Hybrid Retrieval with Qdrant & Local Embeddings",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": null,
+    "token_estimate": 14,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_ccef283d0044_p1_c1",
+    "doc_id": "doc_ccef283d0044",
+    "doc_name": "05_Architecture_Decision_Record.md",
+    "page_number": 1,
+    "chunk_index": 1,
+    "element_type": "text",
+    "section": "Decision",
+    "content": "## Decision\nDocuMind AI pairs local `all-MiniLM-L6-v2` dense vectors (384-d) with Qdrant sparse BM25-IDF vectors fused via Reciprocal Rank Fusion (RRF), followed by reranking.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": null,
+    "token_estimate": 43,
+    "metadata": {}
+  },
+  {
+    "chunk_id": "doc_ccef283d0044_p1_c2",
+    "doc_id": "doc_ccef283d0044",
+    "doc_name": "05_Architecture_Decision_Record.md",
+    "page_number": 1,
+    "chunk_index": 2,
+    "element_type": "text",
+    "section": "Consequences",
+    "content": "## Consequences\n- Zero per-token embedding cost.\n- Exact keyword and metric recall (e.g., `OPS-2026-Q4-019`) alongside semantic search.",
+    "markdown_table": null,
+    "chart_summary": null,
+    "bbox": null,
+    "token_estimate": 33,
+    "metadata": {}
+  }
+]

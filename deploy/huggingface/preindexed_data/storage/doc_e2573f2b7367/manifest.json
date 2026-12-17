@@ -1,0 +1,50 @@
+{
+  "doc_id": "doc_e2573f2b7367",
+  "filename": "Acme_Q4_2026_Strategic_Outlook_Scanned.pdf",
+  "file_type": "pdf",
+  "file_size_bytes": 214011,
+  "page_count": 3,
+  "chunk_count": 14,
+  "table_count": 3,
+  "chart_count": 1,
+  "chart_not_described_count": 0,
+  "ocr_page_count": 0,
+  "status": "ready",
+  "error": null,
+  "warnings": [],
+  "created_at": "2026-12-17T11:40:17.017479Z",
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 1224,
+      "height": 1584,
+      "image_url": "/api/documents/doc_e2573f2b7367/pages/1/image",
+      "has_ocr": false,
+      "element_counts": {
+        "text": 3,
+        "table": 3
+      }
+    },
+    {
+      "page_number": 2,
+      "width": 1224,
+      "height": 1584,
+      "image_url": "/api/documents/doc_e2573f2b7367/pages/2/image",
+      "has_ocr": false,
+      "element_counts": {
+        "text": 5
+      }
+    },
+    {
+      "page_number": 3,
+      "width": 1224,
+      "height": 1584,
+      "image_url": "/api/documents/doc_e2573f2b7367/pages/3/image",
+      "has_ocr": false,
+      "element_counts": {
+        "text": 2,
+        "chart": 1
+      }
+    }
+  ]
+}

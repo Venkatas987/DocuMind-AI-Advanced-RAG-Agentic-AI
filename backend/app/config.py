@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     public_demo_mode: bool = False
     auto_seed_sample_docs: bool = False
     allow_public_uploads: bool = True
+    gemini_daily_cap: int = 300
 
     # Chunking & retrieval defaults (tuned on dev split, n=51)
     chunk_size: int = 600

@@ -10,7 +10,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from app.agents.graph import build_documind_graph
 from app.api.rate_limit import SlidingWindowRateLimiter
 from app.config import Settings, get_settings
-from app.llm import LLMService
+from app.llm import DailyQuotaExceededError, LLMService
 from app.models.schemas import QueryRequest, QueryResponse
 from app.observability import record_query_metrics
 from app.retrieval.vector_store import get_vector_store
@@ -66,6 +66,13 @@ def _execute_query(payload: QueryRequest, settings: Settings, store: DocumentSto
             initial_state,
             config={"configurable": {"thread_id": thread_id}},
         )
+    except DailyQuotaExceededError as exc:
+        dt_ms = round((time.perf_counter() - t0) * 1000, 2)
+        record_query_metrics(dt_ms, failed=True)
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=str(exc),
+        ) from exc
     except Exception as exc:
         dt_ms = round((time.perf_counter() - t0) * 1000, 2)
         record_query_metrics(dt_ms, failed=True)
