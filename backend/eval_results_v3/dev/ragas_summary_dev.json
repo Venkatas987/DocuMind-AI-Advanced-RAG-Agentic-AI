@@ -1,0 +1,21 @@
+{
+  "dataset_version": "v3.0-real34",
+  "git_commit": "8badb22",
+  "split": "dev",
+  "requested_n": 10,
+  "valid_answers_n": 10,
+  "pipeline": "hybrid_rrf_fetch15_flashrank",
+  "chunk_size": 600,
+  "chunk_overlap": 100,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "judge_model": "gemini-3.5-flash-lite",
+  "answer_relevancy_strictness": 1,
+  "faithfulness": 0.7667,
+  "faithfulness_n": 10,
+  "answer_relevancy": 0.5613,
+  "answer_relevancy_n": 10,
+  "context_precision": 0.7,
+  "context_precision_n": 10,
+  "context_recall": 0.6,
+  "context_recall_n": 10
+}

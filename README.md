@@ -39,7 +39,9 @@ Settings were tuned on **`dev` only**; code was frozen at commit **`e95d222`** b
 - **Question-level split:** `dev` and `test` questions come from the **same 34 documents** (split by question, not by document).
 - **Sample size (`n = 51`):** One question moves a score by **about `0.02`** (`1/51`), so gaps under **about `0.05`** are not reliable.
 - **BM25 vs. Dense:** BM25-only was as strong as or stronger than dense on both splits (`dev`: `0.7059` vs `0.6863`; `test`: `0.7059` vs `0.6078`), so dense (`all-MiniLM-L6-v2`) is the weakest part and most of hybrid's gain came from keyword search.
-- **RAGAS on `test`:** `not measured` yet (Gemini `500/day` free-tier quota was exhausted during `dev`).
+- **RAGAS (`gemini-3.5-flash-lite` judge, `AnswerRelevancy strictness=1`, `FlashRank k=15`, `600/100` chunks, commit `8badb22`):**
+  - `dev (n=10)`: Faithfulness **`0.7667`**, Answer Relevancy **`0.5613`**, Context Precision **`0.7000`**, Context Recall **`0.6000`** *(3/10 returned `"I don't know"`, which scores 0.0 on Answer Relevancy)*.
+  - `test (n=15)`: Faithfulness **`0.6822`**, Answer Relevancy **`0.6114`**, Context Precision **`0.8578`**, Context Recall **`0.9333`**.
 
 ### Held-Out `test` Results (`n = 51` answerable, `600/100` chunks, frozen commit `e95d222`, 95% Bootstrap CIs from `1,000` resamples, `seed=42`)
 
@@ -83,7 +85,7 @@ Settings were tuned on **`dev` only**; code was frozen at commit **`e95d222`** b
 ---
 
 ## Honest Limitations
-- **RAGAS on `test`:** Not measured yet due to the Gemini `500/day` free-tier limit.
+- **Faithfulness & Answer Relevancy:** On real technical/academic PDFs (`test, n=15`), RAGAS Faithfulness (`0.6822`) and Answer Relevancy (`0.6114`, `strictness=1`) are lower than Context Recall (`0.9333`), partly because `"I don't know"` refusals score `0.0` on Answer Relevancy.
 - **CPU reranking latency:** FlashRank `ms-marco-MiniLM-L-12-v2` takes `1960.81 ms` p50 (`3370.93 ms` p95) on CPU.
 - **Chart understanding:** Relies on Gemini Vision + RapidOCR; failures are logged and surfaced as `chart not described` warnings and counted in `/api/health`.
 - **Single-process local Qdrant & ephemeral HF disk:** `QDRANT_MODE=local` uses a file lock (use `QDRANT_MODE=remote` in Docker Compose); free HF Spaces sleep/restart wipes disk, mitigated by pre-indexed demo data + `AUTO_SEED_SAMPLE_DOCS=true`.
